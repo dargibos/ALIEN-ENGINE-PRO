@@ -199,9 +199,26 @@
     z-index: 99990;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
+  #bh-bnav-indicator {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 6px;
+    width: calc((100% - 24px) / 3);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.22));
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
   .bh-bnav-btn {
+    position: relative;
+    z-index: 1;
     border: none;
-    background: transparent;
+    background: transparent !important;
+    box-shadow: none !important;
     color: #94a3b8;
     border-radius: 12px;
     padding: 7px 6px;
@@ -213,11 +230,10 @@
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    transition: color 0.2s ease;
   }
   .bh-bnav-btn.bh-bnav-active {
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.22));
     color: #34d399;
-    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4);
   }
   .bh-bnav-ico { font-size: 15px; line-height: 1.1; }
   ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -272,10 +288,12 @@
     background: rgba(20, 22, 27, 0.94) !important;
     border: 1px solid rgba(212, 175, 122, 0.30) !important;
   }
-  body.theme-swiss_titanium .bh-bnav-btn.bh-bnav-active {
+  body.theme-swiss_titanium #bh-bnav-indicator {
     background: linear-gradient(135deg, rgba(212, 175, 122, 0.24), rgba(180, 140, 82, 0.14)) !important;
-    color: #E7C896 !important;
     box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.50) !important;
+  }
+  body.theme-swiss_titanium .bh-bnav-btn.bh-bnav-active {
+    color: #E7C896 !important;
   }
   #bh-alien-app[data-theme="swiss_titanium"] #btn-toggle-top-controls,
   #bh-alien-app[data-theme="swiss_titanium"] #bh-poll-select {
@@ -328,10 +346,12 @@
     background: rgba(5, 22, 16, 0.94) !important;
     border: 1px solid rgba(201, 162, 91, 0.34) !important;
   }
-  body.theme-royal_emerald .bh-bnav-btn.bh-bnav-active {
+  body.theme-royal_emerald #bh-bnav-indicator {
     background: linear-gradient(135deg, rgba(201, 162, 91, 0.26), rgba(16, 185, 129, 0.16)) !important;
-    color: #E6C580 !important;
     box-shadow: inset 0 0 0 1px rgba(201, 162, 91, 0.52) !important;
+  }
+  body.theme-royal_emerald .bh-bnav-btn.bh-bnav-active {
+    color: #E6C580 !important;
   }
   #bh-alien-app[data-theme="royal_emerald"] #btn-toggle-top-controls,
   #bh-alien-app[data-theme="royal_emerald"] #bh-poll-select {
@@ -393,10 +413,12 @@
   body.theme-alabaster_light .bh-bnav-btn {
     color: #52525B !important;
   }
-  body.theme-alabaster_light .bh-bnav-btn.bh-bnav-active {
+  body.theme-alabaster_light #bh-bnav-indicator {
     background: linear-gradient(135deg, rgba(29, 78, 216, 0.12), rgba(194, 65, 12, 0.10)) !important;
-    color: #1D4ED8 !important;
     box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.32) !important;
+  }
+  body.theme-alabaster_light .bh-bnav-btn.bh-bnav-active {
+    color: #1D4ED8 !important;
   }
   #bh-alien-app[data-theme="alabaster_light"] #btn-toggle-top-controls,
   #bh-alien-app[data-theme="alabaster_light"] #bh-poll-select {
@@ -404,10 +426,55 @@
     border-color: rgba(24, 24, 27, 0.18) !important;
     color: #18181B !important;
   }
-  #bh-alien-app[data-theme="alabaster_light"] #bh-live-countdown {
-    color: #9A3412 !important;
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d > div > div,
+  #bh-alien-app[data-theme="alabaster_light"] #card-2d-dtb > div > div,
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar > div:last-child,
+  #bh-alien-app[data-theme="alabaster_light"] #eval-stats-panel > div > div,
+  #bh-alien-app[data-theme="alabaster_light"] #dasbor-closing-list > div,
+  #bh-alien-app[data-theme="alabaster_light"] #dasbor-radar-list > div {
+    background: #F8FAFC !important;
+    border-color: rgba(24, 24, 27, 0.14) !important;
+    color: #0F172A !important;
   }
-  #bh-alien-app[data-theme="alabaster_light"] #bh-sticky-header > div:nth-child(2) {
+  #bh-alien-app[data-theme="alabaster_light"] input,
+  #bh-alien-app[data-theme="alabaster_light"] select,
+  #bh-alien-app[data-theme="alabaster_light"] textarea {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border-color: rgba(24, 24, 27, 0.24) !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#f8fafc"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#fff"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#e2e8f0"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#cbd5e1"] {
+    color: #18181B !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#94a3b8"] {
+    color: #475569 !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#fbbf24"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#fde047"] {
+    color: #B45309 !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#34d399"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#6ee7b7"] {
+    color: #047857 !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#38bdf8"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#7dd3fc"] {
+    color: #0369A1 !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#f0abfc"],
+  #bh-alien-app[data-theme="alabaster_light"] [style*="color:#d8b4fe"] {
+    color: #7E22CE !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-market-history-panel,
+  #bh-alien-app[data-theme="alabaster_light"] #bh-notif-history-panel,
+  #bh-alien-app[data-theme="alabaster_light"] #bh-buah-list-panel {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #0F172A !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-countdown-box {
     background: #FFFFFF !important;
     border-color: rgba(24, 24, 27, 0.12) !important;
   }
@@ -469,10 +536,12 @@
     background: rgba(10, 15, 28, 0.92) !important;
     border: 1px solid rgba(148, 163, 184, 0.2) !important;
   }
-  body.theme-obsidian_fintech .bh-bnav-btn.bh-bnav-active {
+  body.theme-obsidian_fintech #bh-bnav-indicator {
     background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.22)) !important;
-    color: #34d399 !important;
     box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4) !important;
+  }
+  body.theme-obsidian_fintech .bh-bnav-btn.bh-bnav-active {
+    color: #34d399 !important;
   }
 
 
@@ -534,81 +603,30 @@
       </div>
       <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
         <button id="btn-install-pwa" onclick="installPwaApp()" style="display:none; font-size:10px; background:rgba(124,58,237,0.25); color:#ddd6fe; padding:5px 8px; border-radius:8px; border:1px solid rgba(167,139,250,0.45); font-weight:800; cursor:pointer;">📲 Instal</button>
-        <button id="btn-toggle-top-controls" onclick="toggleTopControlsDrawer()" style="padding:5px 10px; border-radius:9px; border:1px solid rgba(148,163,184,0.2); background:#131c2e; color:#cbd5e1; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">▼ Buka Kontrol</button>
+        <button id="btn-toggle-top-controls" onclick="onTopControlsBtnClick()" title="Menu Kontrol (Ketuk: buka • Tahan: ganti tema cepat)" aria-label="Menu Kontrol" aria-expanded="false" style="width:32px; height:32px; padding:0; border-radius:50%; border:1px solid rgba(148,163,184,0.24); background:#131c2e; color:#e2e8f0; font-size:18px; line-height:1; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;">⋮</button>
+      </div>
+    </div>
+  <div id="bh-top-controls-drawer" style="display:none; position:absolute; top:46px; right:4px; z-index:99999; width:min(286px, calc(100vw - 28px)); max-height:76vh; overflow-y:auto; border-radius:14px; box-shadow:0 16px 40px rgba(0,0,0,0.65);">
+  <div class="bh-card-modern" style="padding:10px; border-radius:14px; margin-bottom:0; display:flex; flex-direction:column; gap:8px; box-shadow:0 12px 32px rgba(0,0,0,0.55);">
+    <div>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;">
+        <span style="font-size:10px; font-weight:900; color:#94a3b8; letter-spacing:0.4px;">TEMA TAMPILAN</span>
+        <span id="bh-theme-active-label" style="font-size:9.5px; color:#38bdf8; font-weight:800;">Swiss Titanium</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;">
+        <button id="btn-theme-swiss_titanium" class="bh-theme-btn bh-theme-active" onclick="setAppTheme('swiss_titanium')" style="padding:6px 4px; font-size:9.5px;">⌚ Titanium</button>
+        <button id="btn-theme-royal_emerald" class="bh-theme-btn" onclick="setAppTheme('royal_emerald')" style="padding:6px 4px; font-size:9.5px;">💚 Emerald</button>
+        <button id="btn-theme-alabaster_light" class="bh-theme-btn" onclick="setAppTheme('alabaster_light')" style="padding:6px 4px; font-size:9.5px;">☀️ Siang</button>
+        <button id="btn-theme-obsidian_fintech" class="bh-theme-btn" onclick="setAppTheme('obsidian_fintech')" style="padding:6px 4px; font-size:9.5px;">🌑 Obsidian</button>
       </div>
     </div>
 
-    <div style="background:#0f1624; border:1px solid rgba(148,163,184,0.12); border-radius:10px; padding:6px 9px; margin-bottom:7px;">
-      <div id="bh-live-countdown" style="font-size:10.5px; color:#fbbf24; font-weight:800; font-family:monospace; line-height:1.4;">⏳ Menghitung mundur real-time...</div>
+    <div style="display:flex; align-items:center; gap:5px;">
+      <button id="btn-unlock-audio" onclick="toggleAudioOnOff()" style="flex:1; padding:6px 10px; border-radius:9px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#cbd5e1; font-weight:800; font-size:10.5px; cursor:pointer;">🔇 Audio: OFF</button>
+      <button id="btn-toggle-audio-adv" onclick="toggleAudioAdvanced()" style="padding:6px 10px; border-radius:9px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-size:10.5px; font-weight:800; cursor:pointer;">⚙️ Nada</button>
     </div>
 
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap;">
-      <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
-        <span title="Penyimpanan lokal & IndexedDB terpisah dari v10.4" style="font-size:9.5px; background:rgba(30,41,59,0.75); color:#94a3b8; padding:3px 7px; border-radius:7px; border:1px solid rgba(148,163,184,0.16); font-weight:800;">v11_sep</span>
-        <span id="bh-live-badge" style="font-size:10px; background:rgba(6,78,59,0.55); color:#34d399; padding:3px 8px; border-radius:7px; border:1px solid rgba(16,185,129,0.35); font-weight:800;">🟢 Browser Relay</span>
-      </div>
-      <select id="bh-poll-select" onchange="changePollInterval(this.value)" style="font-size:10px; background:#131c2e; color:#cbd5e1; padding:3px 7px; border-radius:7px; border:1px solid rgba(148,163,184,0.2); font-weight:800;">
-        <option value="2000" selected>⚡ 2 Detik</option>
-        <option value="3000" >⚡ 3 Detik</option>
-        <option value="5000" >⏱️ 5 Detik</option>
-        <option value="10000" >⏱️ 10 Detik</option>
-        <option value="0" >⏸️ Jeda</option>
-      </select>
-    </div>
-  <div id="bh-maintenance-banner" style="display:none; background:linear-gradient(90deg, #7c2d12, #9a3412); color:#ffedd5; padding:10px 12px; border-radius:10px; border:1.5px solid #fb923c; font-size:12px; margin-top:7px; margin-bottom:0; line-height:1.45;">
-    <b>🛠️ SERVER SUMBER SEDANG MAINTENANCE:</b> Halaman melaporkan pemeliharaan server. Data paito & rekap lokal tetap aman; interval otomatis dilonggarkan & siap kembali normal otomatis.
-  </div>
-
-  <div id="bh-toast-anchor" style="position:relative; margin-top:7px; margin-bottom:0;">
-    <div id="bh-live-toast" onclick="toggleNotifHistoryPanel()" title="Ketuk untuk buka ruang Riwayat Notifikasi (Buka, Tutup, Hit/Miss)" style="display:none; cursor:pointer; background:linear-gradient(90deg, #065f46, #047857); color:#ecfdf5; padding:10px 12px; border-radius:10px; border:1.5px solid #34d399; font-size:12px; font-weight:800; line-height:1.45;"></div>
-
-    <div id="bh-notif-history-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #38bdf8; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
-        <span style="font-size:11.5px; color:#7dd3fc; font-weight:900;">🔔 RIWAYAT NOTIFIKASI (BUKA • TUTUP • HIT/MISS)</span>
-        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-          <button onclick="clearNotifHistoryFromPanel()" style="background:#1e293b; border:1px solid #ef4444; border-radius:7px; padding:2px 7px; color:#f87171; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Hapus</button>
-          <button onclick="toggleNotifHistoryPanel(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
-        </div>
-      </div>
-      <div id="bh-notif-history-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:11px;"></div>
-    </div>
-    <div id="bh-buah-list-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
-        <span id="bh-buah-list-title" style="font-size:11.5px; color:#fde047; font-weight:900;">📜 LIST RESULT SUMBER AKTIF (1–183)</span>
-        <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
-          <button id="btn-copy-buah-list" onclick="copyBuahListText()" style="padding:2px 8px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-weight:800; font-size:10px; cursor:pointer;">📋 Salin</button>
-          <button onclick="toggleBuahListBox(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
-        </div>
-      </div>
-      <input id="bh-buah-search" type="text" oninput="renderBuahResultList()" placeholder="Cari nomor urut, pasaran, atau angka..." style="width:100%; box-sizing:border-box; padding:7px 9px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:12px; margin-bottom:7px; flex-shrink:0;" />
-      <div id="bh-buah-list-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-family:monospace; font-size:11px;"></div>
-    </div>
-  </div>
-  </div>
-
-  <div id="bh-top-controls-drawer" style="display:none;">
-
-  <div class="bh-card-modern" style="padding:7px 9px; border-radius:12px; margin-bottom:8px;">
-    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
-      <span style="font-size:10.5px; font-weight:900; color:#D4AF7A; letter-spacing:0.3px;">🎨 TEMA TAMPILAN</span>
-      <span id="bh-theme-active-label" style="font-size:9.5px; color:#94a3b8; font-weight:700;">Swiss Titanium</span>
-    </div>
-    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:5px;">
-      <button id="btn-theme-swiss_titanium" class="bh-theme-btn bh-theme-active" onclick="setAppTheme('swiss_titanium')">⌚ Swiss Titanium</button>
-      <button id="btn-theme-royal_emerald" class="bh-theme-btn" onclick="setAppTheme('royal_emerald')">💚 Royal Emerald</button>
-      <button id="btn-theme-alabaster_light" class="bh-theme-btn" onclick="setAppTheme('alabaster_light')">☀️ Alabaster Siang</button>
-      <button id="btn-theme-obsidian_fintech" class="bh-theme-btn" onclick="setAppTheme('obsidian_fintech')">🌑 Obsidian Fintech</button>
-    </div>
-  </div>
-
-
-  <div class="bh-card-modern" style="padding:7px 9px; border-radius:12px; margin-bottom:8px;">
-    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-      <button id="btn-unlock-audio" onclick="toggleAudioOnOff()" style="flex:1; padding:7px 10px; border-radius:8px; border:none; background:#334155; color:#cbd5e1; font-weight:900; font-size:11px; cursor:pointer;">🔇 Audio: OFF</button>
-      <button id="btn-toggle-audio-adv" onclick="toggleAudioAdvanced()" style="padding:7px 10px; border-radius:8px; border:1px solid #6366f1; background:#1e1b4b; color:#e0e7ff; font-size:11px; font-weight:800; cursor:pointer;">⚙️ Nada</button>
-    </div>
-
-    <div id="bh-audio-advanced" style="display:none; margin-top:7px; padding-top:7px; border-top:1px solid rgba(99,102,241,0.25);">
+    <div id="bh-audio-advanced" style="display:none; padding:7px; border-radius:10px; background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.16);">
       <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:6px;">
         <button onclick="testSound('HIT')" style="flex:1; padding:5px 6px; border-radius:7px; border:1px solid rgba(251,191,36,0.5); background:rgba(120,53,15,0.6); color:#fef08a; font-size:10px; font-weight:800; cursor:pointer;">🪙 HIT</button>
         <button onclick="testSound('MISS')" style="flex:1; padding:5px 6px; border-radius:7px; border:1px solid rgba(244,63,94,0.5); background:rgba(136,19,55,0.6); color:#ffe4e6; font-size:10px; font-weight:800; cursor:pointer;">🎻 MISS</button>
@@ -656,7 +674,6 @@
           </select>
         </div>
       </div>
-
       <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center; margin-top:6px; font-size:10px;">
         <input id="mp3-file-input" type="file" accept="audio/*" style="display:none;" onchange="handleMp3Upload(this)" />
         <button onclick="triggerMp3Upload('ALL')" style="padding:3px 7px; border-radius:6px; border:1px solid #38bdf8; background:#0c4a6e; color:#e0f2fe; font-weight:800; font-size:10px; cursor:pointer;">📁 MP3 Semua</button>
@@ -667,7 +684,6 @@
         <button onclick="clearCustomMp3()" style="padding:3px 6px; border-radius:6px; border:1px solid #64748b; background:#1e293b; color:#cbd5e1; font-weight:700; font-size:9px; cursor:pointer;">Reset</button>
         <span id="mp3-file-label" style="color:#a5b4fc; font-size:9px;">MP3: Memuat...</span>
       </div>
-
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:6px; font-size:10px; color:#cbd5e1;">
         <label style="display:inline-flex; align-items:center; gap:3px; cursor:pointer;"><input id="chk-chime" type="checkbox" checked onchange="saveAudioPrefs()" /> Suara</label>
         <label style="display:inline-flex; align-items:center; gap:3px; cursor:pointer;"><input id="chk-alarm-tutup" type="checkbox" checked onchange="saveAudioPrefs()" /> Tutup</label>
@@ -683,9 +699,70 @@
       </div>
       <div id="bh-sfx-status" style="font-size:10px; color:#94a3b8; margin-top:4px;">🎵 Siap</div>
     </div>
+
+    <div>
+      <div style="font-size:10px; font-weight:900; color:#94a3b8; letter-spacing:0.4px; margin-bottom:5px;">SINKRONISASI WEB ↔ APK</div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
+        <button onclick="exportFullDbJson(); toggleTopControlsDrawer(true);" style="padding:6px 5px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-size:10px; font-weight:800; cursor:pointer;">📤 Ekspor</button>
+        <button onclick="shareOrCopySyncPayload(); toggleTopControlsDrawer(true);" style="padding:6px 5px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-size:10px; font-weight:800; cursor:pointer;">📲 Bagikan</button>
+        <label style="padding:6px 5px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-size:10px; font-weight:800; cursor:pointer; text-align:center; display:block;">📥 Impor<input type="file" accept=".json,application/json" onchange="importFullDbJson(this); toggleTopControlsDrawer(true);" style="display:none;" /></label>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:10px; font-weight:900; color:#94a3b8; letter-spacing:0.4px; margin-bottom:5px;">SUMBER & DATA</div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px;">
+        <button onclick="togglePasteBox(); toggleTopControlsDrawer(true);" style="padding:6px 5px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-weight:800; font-size:10px; cursor:pointer;">📥 Tempel</button>
+        <button onclick="triggerManualSyncNow(true, true); toggleTopControlsDrawer(true);" style="padding:6px 5px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-weight:800; font-size:10px; cursor:pointer;">🔍 Tes Sumber</button>
+        <button onclick="toggleSourcesBox(); toggleTopControlsDrawer(true);" style="padding:6px 5px; border-radius:8px; border:1px solid rgba(148,163,184,0.22); background:rgba(30,41,59,0.75); color:#e2e8f0; font-weight:800; font-size:10px; cursor:pointer;">⚙️ Kelola URL</button>
+      </div>
+    </div>
   </div>
 
+  </div>
 
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:7px;">
+      <span id="bh-conn-dot" title="Status Koneksi Jaringan" style="font-size:9.5px; background:rgba(6,78,59,0.45); color:#34d399; padding:4px 9px; border-radius:8px; border:1px solid rgba(16,185,129,0.35); font-weight:800;">📶 Online</span>
+      <button id="btn-force-refresh-feed" onclick="forceRefreshFeedNow()" title="Tarik Ulang Feed Live Sekarang" style="font-size:10px; background:rgba(2,132,199,0.22); color:#7dd3fc; padding:4px 10px; border-radius:8px; border:1px solid rgba(56,189,248,0.45); font-weight:800; cursor:pointer;">🔄 Refresh</button>
+    </div>
+  <div id="bh-maintenance-banner" style="display:none; background:linear-gradient(90deg, #7c2d12, #9a3412); color:#ffedd5; padding:10px 12px; border-radius:10px; border:1.5px solid #fb923c; font-size:12px; margin-top:7px; margin-bottom:0; line-height:1.45;">
+    <b>🛠️ SERVER SUMBER SEDANG MAINTENANCE:</b> Halaman melaporkan pemeliharaan server. Data paito & rekap lokal tetap aman; interval otomatis dilonggarkan & siap kembali normal otomatis.
+  </div>
+
+  <div style="margin-bottom:10px; margin-top:8px;">
+    <a class="bh-open-web-btn" href="https://al.buahharum.cc/wapsecure/gamelocation.html" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center; gap:7px; width:100%; box-sizing:border-box; padding:9px 12px; border-radius:12px; border:1px solid rgba(212,175,122,0.42); background:linear-gradient(135deg, rgba(34,38,47,0.95), rgba(24,27,33,0.98)); color:#E7C896; font-size:12px; font-weight:900; text-decoration:none; letter-spacing:0.3px; box-shadow:0 4px 14px rgba(0,0,0,0.28);">
+      <span>🌐</span>
+      <span>Buka Web</span>
+      <span style="font-size:10px; opacity:0.8;">↗</span>
+    </a>
+  </div>
+
+  <div id="bh-toast-anchor" style="position:relative; margin-top:0; margin-bottom:10px;">
+    <div id="bh-live-toast" onclick="toggleNotifHistoryPanel()" title="Ketuk untuk buka ruang Riwayat Notifikasi (Buka, Tutup, Hit/Miss)" style="display:block; cursor:pointer; background:rgba(15,23,42,0.78); color:#cbd5e1; padding:6px 10px; border-radius:9px; border:1px solid rgba(56,189,248,0.32); font-size:11px; font-weight:800; line-height:1.35;">🔔 Notifikasi Siap — Ketuk untuk buka Riwayat (Buka • Tutup • Hit/Miss)</div>
+    <div id="bh-mini-toast" style="position:absolute; inset:0; z-index:20; pointer-events:none; opacity:0; transition:opacity 0.2s ease; padding:6px 10px; border-radius:9px; background:rgba(6,78,59,0.98); border:1px solid #34d399; color:#ecfdf5; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
+
+    <div id="bh-notif-history-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #38bdf8; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
+        <span style="font-size:11.5px; color:#7dd3fc; font-weight:900;">🔔 RIWAYAT NOTIFIKASI (BUKA • TUTUP • HIT/MISS)</span>
+        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+          <button onclick="clearNotifHistoryFromPanel()" style="background:#1e293b; border:1px solid #ef4444; border-radius:7px; padding:2px 7px; color:#f87171; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Hapus</button>
+          <button onclick="toggleNotifHistoryPanel(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <div id="bh-notif-history-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:11px;"></div>
+    </div>
+    <div id="bh-buah-list-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
+        <span id="bh-buah-list-title" style="font-size:11.5px; color:#fde047; font-weight:900;">📜 LIST RESULT SUMBER AKTIF (1–183)</span>
+        <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
+          <button id="btn-copy-buah-list" onclick="copyBuahListText()" style="padding:2px 8px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-weight:800; font-size:10px; cursor:pointer;">📋 Salin</button>
+          <button onclick="toggleBuahListBox(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <input id="bh-buah-search" type="text" oninput="renderBuahResultList()" placeholder="Cari nomor urut, pasaran, atau angka..." style="width:100%; box-sizing:border-box; padding:7px 9px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:12px; margin-bottom:7px; flex-shrink:0;" />
+      <div id="bh-buah-list-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-family:monospace; font-size:11px;"></div>
+    </div>
+  </div>
   <div id="bh-diag-panel" style="display:none; background:#1e293b; padding:10px; border-radius:10px; border:1px solid #38bdf8; margin-bottom:10px; font-size:11px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
       <b style="color:#38bdf8;">🔍 DIAGNOSTIK KONEKSI LIVE & STATUS SERVER:</b>
@@ -693,27 +770,16 @@
     </div>
     <div id="bh-diag-content" style="color:#e2e8f0; font-family:monospace; word-break:break-all; line-height:1.5;">Menunggu pengujian...</div>
   </div>
-
-  <div class="bh-action-scroll">
-    <button onclick="triggerManualSyncNow(true)" style="padding:7px 10px; border-radius:9px; border:1px solid #10b981; background:#064e3b; color:#34d399; font-weight:800; font-size:11px; cursor:pointer;">🔄 Tarik Live Sekarang</button>
-    <button onclick="triggerManualSyncNow(true, true)" style="padding:7px 10px; border-radius:9px; border:1px solid #38bdf8; background:#0f172a; color:#38bdf8; font-weight:700; font-size:11px; cursor:pointer;">🔍 Tes Sumber</button>
-    <a href="https://al.buahharum.cc/wapsecure/numberlocation.html" target="_blank" style="padding:7px 10px; border-radius:9px; border:1px solid #a855f7; background:#0f172a; color:#d8b4fe; font-weight:700; font-size:11px; text-decoration:none; display:inline-flex; align-items:center;">🌐 Buka Web</a>
-    <button id="btn-buah-list" onclick="toggleBuahListBox()" style="padding:7px 10px; border-radius:9px; border:1px solid #fbbf24; background:#78350f; color:#fef08a; font-weight:800; font-size:11px; cursor:pointer;">📜 List Result (1-183)</button>
-    <button onclick="togglePasteBox()" style="padding:7px 10px; border-radius:9px; border:1px solid #475569; background:#0f172a; color:#fbbf24; font-weight:700; font-size:11px; cursor:pointer;">📥 Tempel Riwayat / Teks</button>
-    <button onclick="toggleSourcesBox()" style="padding:7px 10px; border-radius:9px; border:1px solid #0ea5e9; background:#0c4a6e; color:#e0f2fe; font-weight:800; font-size:11px; cursor:pointer;">⚙️ Kelola Sumber URL</button>
   </div>
-  </div>
-
-
-
 
   <div id="bh-sources-panel" style="display:none; background:#1e293b; padding:10px; border-radius:12px; border:1px solid #38bdf8; margin-bottom:12px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
-      <span style="font-size:12px; color:#7dd3fc; font-weight:800;">🌐 Daftar Sumber URL Live & Cadangan (Otomatis Diputar Jika Putus):</span>
-      <div style="display:flex; gap:5px; align-items:center;">
-        <button onclick="clearAllSourceUrls()" style="padding:4px 8px; border-radius:7px; border:1px solid #f43f5e; background:#881337; color:#ffe4e6; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Kosongkan</button>
-        <button onclick="resetSourcesToDefault()" style="padding:4px 8px; border-radius:7px; border:1px solid #64748b; background:#0f172a; color:#cbd5e1; font-weight:700; font-size:10px; cursor:pointer;">Reset Default</button>
-      </div>
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; gap:8px;">
+      <span style="font-size:12px; color:#7dd3fc; font-weight:800; line-height:1.35;">🌐 Daftar Sumber URL Live & Cadangan (Otomatis Diputar Jika Putus):</span>
+      <button onclick="document.getElementById('bh-sources-panel').style.display='none'" title="Tutup Kelola URL" aria-label="Tutup Kelola URL" style="padding:4px 8px; border-radius:7px; border:1px solid #475569; background:#0f172a; color:#94a3b8; font-weight:900; font-size:11px; line-height:1; cursor:pointer; flex-shrink:0;">✕</button>
+    </div>
+    <div style="display:flex; gap:5px; align-items:center; justify-content:flex-end; margin-bottom:7px; flex-wrap:wrap;">
+      <button onclick="clearAllSourceUrls()" style="padding:4px 8px; border-radius:7px; border:1px solid #f43f5e; background:#881337; color:#ffe4e6; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Kosongkan</button>
+      <button onclick="resetSourcesToDefault()" style="padding:4px 8px; border-radius:7px; border:1px solid #64748b; background:#0f172a; color:#cbd5e1; font-weight:700; font-size:10px; cursor:pointer;">Reset Default</button>
     </div>
     <div id="bh-sources-list" style="display:flex; flex-direction:column; gap:5px; margin-bottom:8px;"></div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -742,15 +808,6 @@
     <button onclick="applyPasteUpdate()" style="margin-top:6px; width:100%; padding:9px; border-radius:8px; border:none; background:#f59e0b; color:#0f172a; font-weight:800; font-size:13px; cursor:pointer;">Evaluasi Dulu, Update Rekap & Siapkan Prediksi Berikutnya</button>
   </div>
 
-
-
-  <div style="margin-bottom:10px;">
-    <a class="bh-open-web-btn" href="https://al.buahharum.cc/wapsecure/gamelocation.html" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center; gap:7px; width:100%; box-sizing:border-box; padding:9px 12px; border-radius:12px; border:1px solid rgba(212,175,122,0.42); background:linear-gradient(135deg, rgba(34,38,47,0.95), rgba(24,27,33,0.98)); color:#E7C896; font-size:12px; font-weight:900; text-decoration:none; letter-spacing:0.3px; box-shadow:0 4px 14px rgba(0,0,0,0.28);">
-      <span>🌐</span>
-      <span>Buka Web</span>
-      <span style="font-size:10px; opacity:0.8;">↗</span>
-    </a>
-  </div>
   <div id="view-dasbor" style="display:none;">
     <div class="bh-dasbor-grid">
       <button class="bh-dasbor-tile" onclick="switchTab('ALIEN')" style="border-color:rgba(16,185,129,0.45);">
@@ -785,6 +842,14 @@
         <div style="font-size:13px; font-weight:900; color:#f8fafc;">History Result</div>
         <div id="dasbor-perf-sub" style="font-size:10.5px; color:#94a3b8;">Riwayat evaluasi HIT/MISS</div>
       </button>
+    </div>
+
+    <div class="bh-card-modern" style="padding:12px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px;">
+        <span style="font-size:12px; font-weight:900; color:#fbbf24; letter-spacing:0.3px;">🔥 RADAR PASARAN GACOR</span>
+        <span id="dasbor-radar-sub" style="font-size:10px; color:#94a3b8; font-weight:700;">Top Win-Rate Evaluasi</span>
+      </div>
+      <div id="dasbor-radar-list" style="display:flex; flex-direction:column; gap:5px;"></div>
     </div>
 
     <div class="bh-card-modern" style="padding:12px; margin-bottom:10px;">
@@ -910,7 +975,6 @@
     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
       <span style="font-size:11.5px; font-weight:900; color:#7dd3fc; letter-spacing:0.2px;">📊 RIWAYAT EVALUASI</span>
       <div style="display:flex; gap:5px;">
-        <button onclick="resetAllCooldowns()" style="padding:4px 8px; border-radius:7px; border:1px solid rgba(245,158,11,0.5); background:rgba(15,23,42,0.85); color:#fbbf24; font-size:10px; font-weight:800; cursor:pointer;">♻️ Reset Cooldown</button>
         <button onclick="clearEvalLogs()" style="padding:4px 8px; border-radius:7px; border:1px solid rgba(239,68,68,0.5); background:rgba(30,41,59,0.85); color:#f87171; font-size:10px; font-weight:800; cursor:pointer;">🗑️ Bersihkan</button>
       </div>
     </div>
@@ -919,6 +983,7 @@
 </div>
 
 <nav id="bh-bottom-nav" aria-label="Navigasi Utama">
+  <div id="bh-bnav-indicator" aria-hidden="true"></div>
   <button id="bnav-dasbor" class="bh-bnav-btn" onclick="switchTab('DASBOR')">
     <span class="bh-bnav-ico">⊞</span>
     <span>Dasbor</span>
@@ -1041,6 +1106,9 @@
   let bbfsLen = 6;
   let normalCurveOn = true;
   let poltarMode = "95";
+  let filterNoTwin = false;
+  let filterBalancedOE = false;
+  let lastFeedSuccessTs = Date.now();
   let poltarDigitCount = 8;
   let paitoMarks = {};
   let paitoLimit = 15;
@@ -1539,7 +1607,6 @@
           idbState.firedAlarms.forEach(k => firedAlarmKeys.add(k));
         }
         if (changed) {
-          updateCounters();
           if (document.getElementById("view-alien").style.display !== "none") renderAlienView();
           if (document.getElementById("view-rekap").style.display !== "none") renderRekapTable();
           if (document.getElementById("view-jadwal").style.display !== "none") renderJadwalList();
@@ -1865,7 +1932,6 @@
   window.clearNotifHistoryFromPanel = function() {
     alarmLogs = [];
     saveState(false);
-    updateCounters();
     renderNotifHistoryPanel();
   };
 
@@ -1968,7 +2034,6 @@
     alarmLogs.unshift({ id: Date.now() + Math.random(), type, tanggal: tgl, hari, pukul: pkl, title, message });
     alarmLogs = alarmLogs.slice(0, 500);
     saveState(false);
-    updateCounters();
     if (document.getElementById("view-log").style.display !== "none") renderLogTab();
     if (document.getElementById("bh-notif-history-panel") && document.getElementById("bh-notif-history-panel").style.display !== "none") renderNotifHistoryPanel();
   }
@@ -2475,7 +2540,6 @@
     saved.evaluatedFor = hasil4d;
     saved.locked = false;
     saveState(true);
-    updateCounters();
     if (typeof renderQuickClosingBar === "function") renderQuickClosingBar();
     if (document.getElementById("view-log") && document.getElementById("view-log").style.display !== "none" && typeof renderLogTab === "function") renderLogTab();
 
@@ -3664,7 +3728,10 @@
 
     const poltar95 = pairsBelakang.slice(0, 95);
     let activePoltarLines = poltar95, poltarLabel = "Cakupan 95% (95 Line Utama • Pangkas 5 Line Terlemah)";
-    if (poltarMode !== "95") {
+    if (poltarMode === "12") {
+      activePoltarLines = pairsBelakang.slice(0, 12);
+      poltarLabel = `Mode Bom 2D Ringkas (12 Line Terkuat)`;
+    } else if (poltarMode !== "95") {
       const dim = parseInt(poltarMode, 10) === 49 ? 7 : (parseInt(poltarMode, 10) === 36 ? 6 : 5);
       const kSet = slotRankings[2].map(x => x.digit).slice(0, dim), eSet = slotRankings[3].map(x => x.digit).slice(0, dim);
       activePoltarLines = pairsBelakang.filter(x => kSet.includes(x.k) && eSet.includes(x.e));
@@ -3783,7 +3850,7 @@
   window.setPoltarMode = function(m) { poltarMode = m; renderAlienView(); };
   window.toggleGlobalFlow = function() {
     if (isEngineLocked()) {
-      return bhNotify("🔒 Mesin Prediksi sedang di-Lock. Buka kunci dulu untuk pindah mode Global ON / OFF.");
+      return showMiniToast("🔒 Buka kunci dulu untuk ubah Global", "warn");
     }
     globalFlowEnabled = !globalFlowEnabled;
     saveUiState();
@@ -3807,17 +3874,16 @@
     }
     saveState();
     renderAlienView();
-    bhNotify(globalFlowEnabled
-      ? "🌐 Arus Global (Hybrid 35%) AKTIF — menggabungkan urutan result terbaru lintas 183 pasaran."
-      : "🌐 Arus Global NONAKTIF — kembali ke hitungan murni per pasaran.");
+    showMiniToast(globalFlowEnabled ? "🌐 Arus Global: ON (35%)" : "🌐 Arus Global: OFF", globalFlowEnabled ? "info" : "neutral");
   };
   window.setPoltarDigitCount = function(n) {
     if (isEngineLocked() && Number(n) !== Number(poltarDigitCount)) {
-      return bhNotify("🔒 Mesin Prediksi sedang di-Lock. Buka kunci dulu untuk pindah mode 8D / 6D / 4D.");
+      return showMiniToast("🔒 Buka kunci dulu untuk pindah 8D/6D/4D", "warn");
     }
     poltarDigitCount = [8, 6, 4].includes(n) ? n : 8;
     saveUiState();
     renderAlienView();
+    showMiniToast(`🎯 Mode Poltar: ${poltarDigitCount}D`, "ok");
   };
   const PERSPECTIVE_LABELS = {
     DEFAULT: "⚙️ Standar 5-Sinyal",
@@ -3857,43 +3923,30 @@
 
   window.toggleEngineLock = function() {
     const cur = getEngineLockState();
-    const pLabel = typeof getPerspectiveLabel === "function" ? getPerspectiveLabel(activePerspective) : activePerspective;
     if (cur.locked) {
-      bhConfirm(
-        `Buka kunci mode ${poltarDigitCount}D (${pLabel})?\n\nSetelah dibuka, kamu bisa bebas mengganti mode 8D / 6D / 4D.`,
-        () => {
-          const next = { locked: false, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: 0 };
-          db.engine_lock = next;
-          try { localStorage.setItem(ENGINE_LOCK_KEY, JSON.stringify(next)); } catch (e) {}
-          saveState(false);
-          renderAlienView();
-        },
-        "🔓 Konfirmasi Unlock Mode"
-      );
+      const next = { locked: false, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: 0 };
+      db.engine_lock = next;
+      try { localStorage.setItem(ENGINE_LOCK_KEY, JSON.stringify(next)); } catch (e) {}
+      saveState(false);
+      renderAlienView();
+      showMiniToast(`🔓 Kunci ${poltarDigitCount}D dibuka`, "neutral");
     } else {
       const allMkts = Object.entries(db.markets || {});
-      const totalMkts = allMkts.length;
-      const snapCount = allMkts.filter(([, mInfo]) => mInfo && Array.isArray(mInfo.riwayat) && mInfo.riwayat.length > 0).length;
-      bhConfirm(
-        `Kunci mode ${poltarDigitCount}D untuk semua ${totalMkts} pasaran (${snapCount} snapshot aktif${totalMkts > snapCount ? `, ${totalMkts - snapCount} menunggu riwayat` : ""})?\n\nSelama di-Lock, mode 8D/6D/4D tidak bisa dipindah, dan kalibrasi 3 jam tetap menjaga angka Lock sampai dievaluasi.`,
-        () => {
-          const next = { locked: true, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: Date.now() };
-          db.engine_lock = next;
-          try { localStorage.setItem(ENGINE_LOCK_KEY, JSON.stringify(next)); } catch (e) {}
-          for (const [mName, mInfo] of allMkts) {
-            const key = mName.trim().toUpperCase();
-            if (!mInfo || !Array.isArray(mInfo.riwayat) || mInfo.riwayat.length === 0) continue;
-            const curSp = db.saved_preds[key];
-            if (!curSp || curSp.evaluatedFor || (curSp.perspective || "DEFAULT") !== activePerspective || (curSp.poltarDigitCount || 8) !== poltarDigitCount) {
-              persistPredictionSnapshot(computeAlienPrediction(key), true, true);
-            }
-          }
-          saveState(false);
-          saveUiState();
-          renderAlienView();
-        },
-        "🔒 Konfirmasi Lock Mode"
-      );
+      const next = { locked: true, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: Date.now() };
+      db.engine_lock = next;
+      try { localStorage.setItem(ENGINE_LOCK_KEY, JSON.stringify(next)); } catch (e) {}
+      for (const [mName, mInfo] of allMkts) {
+        const key = mName.trim().toUpperCase();
+        if (!mInfo || !Array.isArray(mInfo.riwayat) || mInfo.riwayat.length === 0) continue;
+        const curSp = db.saved_preds[key];
+        if (!curSp || curSp.evaluatedFor || (curSp.perspective || "DEFAULT") !== activePerspective || (curSp.poltarDigitCount || 8) !== poltarDigitCount) {
+          persistPredictionSnapshot(computeAlienPrediction(key), true, true);
+        }
+      }
+      saveState(false);
+      saveUiState();
+      renderAlienView();
+      showMiniToast(`🔒 Mode ${poltarDigitCount}D dikunci`, "ok");
     }
   };
   window.setPaitoLimit = function(lim) { paitoLimit = lim; renderAlienView(); };
@@ -3910,15 +3963,6 @@
       setTimeout(() => { inp.focus(); inp.select(); }, 220);
     }
   };
-  function syncDockBetButton(nama) {
-    const btn = document.getElementById("dock-bet-btn");
-    if (!btn) return;
-    const active = isMarketBetMarked(nama);
-    btn.textContent = active ? "🎯 BET" : "🎯 Bet";
-    btn.style.background = active ? "rgba(245,158,11,0.22)" : "#131c2e";
-    btn.style.borderColor = active ? "#fbbf24" : "rgba(148,163,184,0.16)";
-    btn.style.color = active ? "#fde047" : "#e2e8f0";
-  }
   function isMarketBetMarked(nama) {
     const key = (nama || "").trim().toUpperCase();
     return Boolean(db.bet_marks && db.bet_marks[key]);
@@ -3927,7 +3971,8 @@
     const key = (nama || "").trim().toUpperCase();
     if (!key) return;
     if (!db.bet_marks || typeof db.bet_marks !== "object") db.bet_marks = {};
-    if (db.bet_marks[key]) {
+    const isNowBet = !Boolean(db.bet_marks[key]);
+    if (!isNowBet) {
       delete db.bet_marks[key];
     } else {
       db.bet_marks[key] = true;
@@ -3937,6 +3982,9 @@
     }
     saveState(true);
     renderAlienView();
+    if (typeof showMiniToast === "function") {
+      showMiniToast(isNowBet ? `🎯 BET ditandai: ${key}` : `🎯 Tanda BET dilepas: ${key}`, isNowBet ? "ok" : "neutral");
+    }
   };
 
   function persistPredictionSnapshot(p, isManualClick = false, allowOverwrite = false) {
@@ -4193,7 +4241,6 @@
       ? `<div style="font-size:10px; color:#34d399; margin-top:3px;">🔒 Prediksi Putaran Berikutnya Terkunci (${savedSnap.savedAt || "Aktif"}) • Acuan: <b>${savedSnap.basedOnLast || p.last4}</b> • Menunggu result baru</div>`
       : `<div style="font-size:10px; color:#94a3b8; margin-top:3px;">ℹ️ Siap dikunci untuk putaran / hari berikutnya</div>`;
 
-    syncDockBetButton(p.nama);
     document.getElementById("alien-market-banner").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
         <div>
@@ -4265,6 +4312,27 @@
     const top2dStr = p.poltar8_2dTop.map(x => x.line).join("*");
     const top3dStr = p.poltar8_3dTop.slice(0, 60).map(x => x.line).join("*");
     const top4dStr = p.poltar8_4dTop.slice(0, 60).map(x => x.line).join("*");
+    const applyLineFilters = (linesArr) => {
+      return linesArr.filter(item => {
+        const s = String(item.line || "");
+        if (!s) return false;
+        const digs = s.split("").map(Number);
+        if (filterNoTwin && new Set(digs).size < digs.length) return false;
+        if (filterBalancedOE) {
+          const oddC = digs.filter(d => d % 2 === 1).length;
+          if (digs.length === 2 && oddC !== 1) return false;
+          if (digs.length === 4 && oddC !== 2) return false;
+        }
+        return true;
+      });
+    };
+    const filteredBbfsLines = applyLineFilters(p.bbfs4dLines);
+    const filteredPoltarLines = applyLineFilters(p.activePoltarLines);
+    const filteredDepan = applyLineFilters(p.pairsDepan);
+    const filteredTengah = applyLineFilters(p.pairsTengah);
+    const filteredBelakang = applyLineFilters(p.pairsBelakang);
+    const filteredBb24 = applyLineFilters(p.bb24Lines);
+
     p.copyPayloads = {
       poltarStar: poltarFormatStar,
       top2d: top2dStr,
@@ -4273,9 +4341,9 @@
       cb: `CB ${p.nama}: ${p.cbList[0].digit} / ${p.cbList[1].digit}`,
       mk: `MK ${p.nama}: ${p.mkList.slice(0, 3).map(x => x.pair.join("")).join(" • ")}`,
       naga: `NAGA ${p.nama}: ${p.nagaList.slice(0, 2).map(x => x.triple.join("")).join(" • ")}`,
-      bbfs: p.bbfs4dLines.map(x => x.line).join("*"),
-      bb24: p.bb24Lines.map(x => x.line).join("*"),
-      poltar2d: p.activePoltarLines.map(x => x.line).join("*")
+      bbfs: filteredBbfsLines.map(x => x.line).join("*"),
+      bb24: filteredBb24.map(x => x.line).join("*"),
+      poltar2d: filteredPoltarLines.map(x => x.line).join("*")
     };
     const pN = p.poltarDigitCount || poltarDigitCount || 8;
     const slotMeta = [
@@ -4384,21 +4452,23 @@
       <div style="font-family:monospace; font-size:22px; font-weight:900; color:#f0abfc; margin:6px 0;">${nagaStr}</div>
     `;
 
-    const bbfsStr = p.bbfsDigits.join(""), bbfsStar = p.bbfs4dLines.map(x => x.line).join("*");
+    const bbfsStr = p.bbfsDigits.join(""), bbfsStar = filteredBbfsLines.map(x => x.line).join("*");
     document.getElementById("card-bbfs").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
         <span style="font-size:12px; font-weight:900; color:#fbbf24;">💎 4D BBFS</span>
-        <button id="btn-copy-bbfs" onclick="copyPredPayload('btn-copy-bbfs', 'bbfs')" style="padding:3px 8px; border-radius:6px; border:1px solid #f59e0b; background:#78350f; color:#fde047; font-size:10px; font-weight:800; cursor:pointer;">📋 Salin 4D (${p.bbfs4dLines.length})</button>
+        <button id="btn-copy-bbfs" onclick="copyPredPayload('btn-copy-bbfs', 'bbfs')" style="padding:3px 8px; border-radius:6px; border:1px solid #f59e0b; background:#78350f; color:#fde047; font-size:10px; font-weight:800; cursor:pointer;">📋 Salin 4D (${filteredBbfsLines.length})</button>
       </div>
       <div style="font-family:monospace; font-size:22px; font-weight:900; color:#fbbf24; letter-spacing:3px; margin:4px 0;">${bbfsStr}</div>
       <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; margin-top:6px;">
         ${[4, 5, 6, 7].map(n => `<button onclick="setBbfsLen(${n})" style="padding:3px 7px; border-radius:5px; border:1px solid #f59e0b; background:${bbfsLen === n ? "#f59e0b" : "#0f172a"}; color:${bbfsLen === n ? "#0f172a" : "#fde047"}; font-size:10px; font-weight:800; cursor:pointer;">${n}D</button>`).join("")}
         <button onclick="toggleNormalCurve()" style="padding:3px 8px; border-radius:5px; border:1px solid #38bdf8; background:${normalCurveOn ? "#0284c7" : "#0f172a"}; color:#fff; font-size:10px; font-weight:800; cursor:pointer;">Kurva: ${normalCurveOn ? "ON" : "OFF"}</button>
+        <button onclick="toggleFilterNoTwin()" style="padding:3px 7px; border-radius:5px; border:1px solid #10b981; background:${filterNoTwin ? "#10b981" : "#0f172a"}; color:${filterNoTwin ? "#0f172a" : "#6ee7b7"}; font-size:10px; font-weight:800; cursor:pointer;">✂️ No Twin</button>
+        <button onclick="toggleFilterBalancedOE()" style="padding:3px 7px; border-radius:5px; border:1px solid #a855f7; background:${filterBalancedOE ? "#a855f7" : "#0f172a"}; color:${filterBalancedOE ? "#fff" : "#e9d5ff"}; font-size:10px; font-weight:800; cursor:pointer;">⚖️ G-G</button>
       </div>
     `;
 
-    const dep8 = p.pairsDepan.slice(0, 8).map(x => x.line), ten8 = p.pairsTengah.slice(0, 8).map(x => x.line), bel8 = p.pairsBelakang.slice(0, 8).map(x => x.line);
-    const bb24All = p.bb24Lines.map(x => x.line);
+    const dep8 = filteredDepan.slice(0, 8).map(x => x.line), ten8 = filteredTengah.slice(0, 8).map(x => x.line), bel8 = filteredBelakang.slice(0, 8).map(x => x.line);
+    const bb24All = filteredBb24.map(x => x.line);
     document.getElementById("card-2d-dtb").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
         <span style="font-size:13px; font-weight:900; color:#38bdf8;">⚡ 2D DEPAN • TENGAH • BELAKANG & 4D BB (${bb24All.length} LINE)</span>
@@ -4412,17 +4482,17 @@
       <div style="background:#0f172a; padding:8px; border-radius:8px; font-family:monospace; font-size:11px; color:#cbd5e1; word-break:break-all;">${bb24All.join("*")}</div>
     `;
 
-    const poltarStr = p.activePoltarLines.map(x => x.line).join("*");
+    const poltarStr = filteredPoltarLines.map(x => x.line).join("*");
     document.getElementById("card-poltar").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
         <div>
           <div style="font-size:13px; font-weight:900; color:#34d399;">🛡️ POLTAR 2D BELAKANG CADANGAN</div>
-          <div style="font-size:11px; color:#94a3b8;">${p.poltarLabel}</div>
+          <div style="font-size:11px; color:#94a3b8;">${p.poltarLabel}${filterNoTwin || filterBalancedOE ? " • Terfilter" : ""}</div>
         </div>
-        <button id="btn-copy-poltar" onclick="copyPredPayload('btn-copy-poltar', 'poltar2d')" style="padding:5px 10px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-size:11px; font-weight:900; cursor:pointer;">📋 Salin ${p.activePoltarLines.length} Line</button>
+        <button id="btn-copy-poltar" onclick="copyPredPayload('btn-copy-poltar', 'poltar2d')" style="padding:5px 10px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-size:11px; font-weight:900; cursor:pointer;">📋 Salin ${filteredPoltarLines.length} Line</button>
       </div>
       <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:8px;">
-        ${[["95","95% (95 Line)"],["49","7×7"],["36","6×6"],["25","5×5"]].map(([code, lbl]) => `
+        ${[["95","95% (95 Line)"],["49","7×7"],["36","6×6"],["25","5×5"],["12","🎯 Bom 12"]].map(([code, lbl]) => `
           <button onclick="setPoltarMode('${code}')" style="padding:4px 9px; border-radius:6px; border:1px solid #10b981; background:${poltarMode === code ? "#10b981" : "#0f172a"}; color:${poltarMode === code ? "#0f172a" : "#6ee7b7"}; font-size:10px; font-weight:800; cursor:pointer;">${lbl}</button>
         `).join("")}
       </div>
@@ -4477,16 +4547,7 @@
   let showDiagnosticsNext = false;
 
   function setLiveBadge(text, mode = "ok") {
-    const el = document.getElementById("bh-live-badge");
-    if (!el) return;
-    el.textContent = text;
-    if (mode === "maint") {
-      el.style.background = "#7c2d12"; el.style.color = "#fed7aa"; el.style.borderColor = "#fb923c";
-    } else if (mode === "ok") {
-      el.style.background = "#064e3b"; el.style.color = "#34d399"; el.style.borderColor = "#10b981";
-    } else {
-      el.style.background = "#78350f"; el.style.color = "#fde047"; el.style.borderColor = "#f59e0b";
-    }
+    if (mode === "ok") { lastFeedSuccessTs = Date.now(); updateConnIndicator(); }
   }
 
   function showDiagMessage(text) {
@@ -5511,13 +5572,57 @@
     window.setAppTheme(saved);
   }
 
+  let _ctrlPressTimer = null;
+  let _ctrlLongPressed = false;
+  window.onTopControlsBtnClick = function() {
+    if (_ctrlLongPressed) { _ctrlLongPressed = false; return; }
+    toggleTopControlsDrawer();
+  };
+  (function bindTopCtrlLongPressAndOutsideClose() {
+    const btn = document.getElementById("btn-toggle-top-controls");
+    if (btn && !btn._lpBound) {
+      btn._lpBound = true;
+      const startLp = () => {
+        _ctrlLongPressed = false;
+        clearTimeout(_ctrlPressTimer);
+        _ctrlPressTimer = setTimeout(() => {
+          _ctrlLongPressed = true;
+          const order = ["swiss_titanium", "royal_emerald", "alabaster_light", "obsidian_fintech"];
+          const cur = document.getElementById("bh-alien-app")?.getAttribute("data-theme") || "swiss_titanium";
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          if (typeof setAppTheme === "function") setAppTheme(next);
+          if (typeof bhNotify === "function") bhNotify("Tema diganti cepat: " + next.replace("_", " "));
+        }, 480);
+      };
+      const endLp = () => clearTimeout(_ctrlPressTimer);
+      btn.addEventListener("pointerdown", startLp, { passive: true });
+      btn.addEventListener("pointerup", endLp, { passive: true });
+      btn.addEventListener("pointercancel", endLp, { passive: true });
+      btn.addEventListener("pointerleave", endLp, { passive: true });
+    }
+    if (!window._bhCtrlOutsideBound) {
+      window._bhCtrlOutsideBound = true;
+      document.addEventListener("click", (e) => {
+        if (topControlsCollapsed) return;
+        const drawer = document.getElementById("bh-top-controls-drawer");
+        const ctrlBtn = document.getElementById("btn-toggle-top-controls");
+        if (!drawer || !ctrlBtn) return;
+        if (drawer.contains(e.target) || ctrlBtn.contains(e.target)) return;
+        toggleTopControlsDrawer(true);
+      });
+    }
+  })();
   window.toggleTopControlsDrawer = function(forceCollapsed) {
     const drawer = document.getElementById("bh-top-controls-drawer");
     const btn = document.getElementById("btn-toggle-top-controls");
     if (!drawer) return;
     topControlsCollapsed = (typeof forceCollapsed === "boolean") ? forceCollapsed : !topControlsCollapsed;
     drawer.style.display = topControlsCollapsed ? "none" : "block";
-    if (btn) btn.textContent = topControlsCollapsed ? "▼ Buka Kontrol" : "▲ Sembunyikan Kontrol";
+    if (btn) {
+      btn.textContent = "⋮";
+      btn.setAttribute("aria-expanded", topControlsCollapsed ? "false" : "true");
+      btn.style.boxShadow = topControlsCollapsed ? "" : "0 0 0 2px rgba(56,189,248,0.45)";
+    }
     saveUiState();
   };
 
@@ -5587,17 +5692,8 @@
     if (buahPanelHideTid) { clearTimeout(buahPanelHideTid); buahPanelHideTid = null; }
     if (willOpen) {
       if (typeof toggleNotifHistoryPanel === "function") toggleNotifHistoryPanel(false);
-      const anchor = document.getElementById("bh-toast-anchor");
-      const btn = document.getElementById("btn-buah-list");
-      let relTop = 0;
-      let hPx = Math.round(window.innerHeight * 0.6);
-      if (anchor && btn) {
-        const aRect = anchor.getBoundingClientRect();
-        const bRect = btn.getBoundingClientRect();
-        const startY = Math.max(8, Math.round(bRect.bottom + 4));
-        relTop = Math.round(startY - aRect.top);
-        hPx = Math.max(220, Math.round(window.innerHeight - startY - 12));
-      }
+      const relTop = 0;
+      const hPx = Math.round(window.innerHeight * 0.6);
       el.style.top = relTop + "px";
       el.style.height = hPx + "px";
       renderBuahResultList();
@@ -5724,6 +5820,7 @@
     reader.readAsText(file);
   };
 
+  const _tabScrollY = { DASBOR: 0, ALIEN: 0, JADWAL: 0, REKAP: 0, LOG: 0 };
   let _lastTabTap = { name: "", ts: 0 };
   let _scrollTopRaf = 0;
   function cancelScrollToTop() {
@@ -5743,6 +5840,7 @@
   }
   function scrollAppToTop() {
     cancelScrollToTop();
+    _tabScrollY[currentActiveTab] = 0;
     const appEl = document.getElementById("bh-alien-app");
     const getWinY = () => window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     const startWinY = getWinY();
@@ -5769,12 +5867,12 @@
     const isSameTab = (currentActiveTab === targetTab);
     const isFastDoubleTap = (_lastTabTap.name === targetTab && (nowTs - _lastTabTap.ts) <= 340);
     _lastTabTap = { name: targetTab, ts: nowTs };
-    if (isFastDoubleTap) {
-      scrollAppToTop();
-      if (isSameTab) return;
-    } else if (isSameTab) {
+    if (isSameTab) {
+      if (isFastDoubleTap) scrollAppToTop();
       return;
     }
+    cancelScrollToTop();
+    _tabScrollY[currentActiveTab] = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
     currentActiveTab = targetTab;
     ["DASBOR", "ALIEN", "JADWAL", "REKAP", "LOG"].forEach(t => {
       const view = document.getElementById("view-" + t.toLowerCase());
@@ -5791,14 +5889,179 @@
     if (bDas) bDas.classList.toggle("bh-bnav-active", currentActiveTab === "DASBOR" || currentActiveTab === "JADWAL" || currentActiveTab === "REKAP");
     if (bAli) bAli.classList.toggle("bh-bnav-active", currentActiveTab === "ALIEN");
     if (bLog) bLog.classList.toggle("bh-bnav-active", currentActiveTab === "LOG");
+    if (typeof updateBottomNavIndicator === "function") updateBottomNavIndicator(getCurrentNavIndex(), false);
 
     if (currentActiveTab === "DASBOR" && typeof updateDasborView === "function") updateDasborView();
     if (currentActiveTab === "ALIEN") renderAlienView();
     if (currentActiveTab === "JADWAL") renderJadwalList();
     if (currentActiveTab === "REKAP") renderRekapTable();
     if (currentActiveTab === "LOG") renderLogTab();
+    const restoreY = isFastDoubleTap ? 0 : (_tabScrollY[currentActiveTab] || 0);
+    if (isFastDoubleTap) _tabScrollY[currentActiveTab] = 0;
+    requestAnimationFrame(() => window.scrollTo(0, restoreY));
     saveUiState();
   };
+
+  function getCurrentNavIndex() {
+    if (currentActiveTab === "ALIEN") return 1;
+    if (currentActiveTab === "LOG") return 2;
+    return 0;
+  }
+
+  function updateBottomNavIndicator(posFloat, immediate) {
+    const ind = document.getElementById("bh-bnav-indicator");
+    const bDas = document.getElementById("bnav-dasbor");
+    const bAli = document.getElementById("bnav-alien");
+    if (!ind || !bDas || !bAli) return;
+    const step = bAli.offsetLeft - bDas.offsetLeft;
+    if (step <= 0) return;
+    const clamped = Math.max(0, Math.min(2, posFloat));
+    ind.style.width = bDas.offsetWidth + "px";
+    ind.style.transition = immediate ? "none" : "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)";
+    ind.style.transform = `translate3d(${(clamped * step).toFixed(1)}px, 0, 0)`;
+  }
+
+  (function bindHorizontalTabSwipe() {
+    const app = document.getElementById("bh-alien-app");
+    if (!app || app._swipeBound) return;
+    app._swipeBound = true;
+    requestAnimationFrame(() => updateBottomNavIndicator(getCurrentNavIndex(), true));
+    window.addEventListener("resize", () => updateBottomNavIndicator(getCurrentNavIndex(), true), { passive: true });
+    const SWIPE_TABS = ["DASBOR", "ALIEN", "LOG"];
+    let sx = 0, sy = 0, st = 0, lastDx = 0;
+    let ignoreSwipe = false, intentDecided = false, dragLocked = false;
+    let activeEl = null, cleanupTid = null;
+
+    function isHorizontallyScrollable(el) {
+      let cur = el;
+      while (cur && cur !== app && cur !== document.body) {
+        if (cur.nodeType === 1) {
+          const tag = cur.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
+          const id = cur.id || "";
+          if (id === "bh-notif-history-panel" || id === "bh-buah-list-panel" || id === "bh-top-controls-drawer" || id === "bh-sources-panel" || id === "bh-paste-panel" || id === "bh-diag-panel") return true;
+          const cs = window.getComputedStyle(cur);
+          if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && cur.scrollWidth > cur.clientWidth + 4) return true;
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+
+    function clearElAnim(el) {
+      if (!el) return;
+      el.style.transition = "";
+      el.style.transform = "";
+      el.style.opacity = "";
+      el.style.willChange = "";
+    }
+
+    function getTargetTab(dx) {
+      const idx = SWIPE_TABS.indexOf(currentActiveTab);
+      if (idx === -1) return dx > 0 ? "DASBOR" : "ALIEN";
+      const nextIdx = dx < 0 ? idx + 1 : idx - 1;
+      if (nextIdx >= 0 && nextIdx < SWIPE_TABS.length) return SWIPE_TABS[nextIdx];
+      return null;
+    }
+
+    app.addEventListener("touchstart", (e) => {
+      if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
+      if (activeEl) clearElAnim(activeEl);
+      if (!e.touches || e.touches.length !== 1) {
+        ignoreSwipe = true;
+        dragLocked = false;
+        return;
+      }
+      const t = e.touches[0];
+      sx = t.clientX;
+      sy = t.clientY;
+      lastDx = 0;
+      st = Date.now();
+      intentDecided = false;
+      dragLocked = false;
+      ignoreSwipe = isHorizontallyScrollable(e.target);
+      activeEl = document.getElementById("view-" + currentActiveTab.toLowerCase());
+    }, { passive: true });
+
+    app.addEventListener("touchmove", (e) => {
+      if (ignoreSwipe || !e.touches || e.touches.length !== 1 || !activeEl) return;
+      const t = e.touches[0];
+      const dx = t.clientX - sx;
+      const dy = t.clientY - sy;
+      lastDx = dx;
+      if (!intentDecided) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        intentDecided = true;
+        if (Math.abs(dy) >= Math.abs(dx) * 0.9) {
+          ignoreSwipe = true;
+          return;
+        }
+        dragLocked = true;
+        activeEl.style.willChange = "transform, opacity";
+      }
+      if (!dragLocked) return;
+      const hasTarget = !!getTargetTab(dx);
+      const damp = hasTarget ? 0.78 : 0.22;
+      const shift = Math.round(dx * damp);
+      const op = hasTarget ? Math.max(0.55, 1 - Math.abs(dx) / 360) : Math.max(0.85, 1 - Math.abs(dx) / 600);
+      activeEl.style.transition = "none";
+      activeEl.style.transform = `translate3d(${shift}px, 0, 0)`;
+      activeEl.style.opacity = String(op);
+
+      const baseIdx = getCurrentNavIndex();
+      const dragSpan = Math.max(220, (app.clientWidth || 360) * 0.72);
+      const frac = Math.max(-1, Math.min(1, -dx / dragSpan));
+      updateBottomNavIndicator(baseIdx + (hasTarget ? frac : frac * 0.18), true);
+    }, { passive: true });
+
+    function finishSwipe(forceReset) {
+      if (!dragLocked || !activeEl) {
+        dragLocked = false;
+        if (forceReset && activeEl) clearElAnim(activeEl);
+        return;
+      }
+      dragLocked = false;
+      const el = activeEl;
+      const dx = forceReset ? 0 : lastDx;
+      const dt = Date.now() - st;
+      const targetTab = getTargetTab(dx);
+      const shouldSwitch = !forceReset && !!targetTab && (Math.abs(dx) >= 52 || (dt < 260 && Math.abs(dx) >= 34));
+
+      if (!shouldSwitch) {
+        void el.offsetWidth;
+        el.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        requestAnimationFrame(() => {
+          el.style.transform = "translate3d(0, 0, 0)";
+          el.style.opacity = "1";
+          updateBottomNavIndicator(getCurrentNavIndex(), false);
+        });
+        cleanupTid = setTimeout(() => clearElAnim(el), 260);
+        return;
+      }
+
+      clearElAnim(el);
+      switchTab(targetTab);
+      const newEl = document.getElementById("view-" + currentActiveTab.toLowerCase());
+      if (newEl) {
+        const startOffset = dx < 0 ? 72 : -72;
+        newEl.style.willChange = "transform, opacity";
+        newEl.style.transition = "none";
+        newEl.style.transform = `translate3d(${startOffset}px, 0, 0)`;
+        newEl.style.opacity = "0.25";
+        void newEl.offsetWidth;
+        newEl.style.transition = "transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
+        requestAnimationFrame(() => {
+          newEl.style.transform = "translate3d(0, 0, 0)";
+          newEl.style.opacity = "1";
+        });
+        cleanupTid = setTimeout(() => clearElAnim(newEl), 280);
+      }
+    }
+
+    window.addEventListener("touchend", () => finishSwipe(false), { passive: true });
+    window.addEventListener("touchcancel", () => finishSwipe(true), { passive: true });
+    window.addEventListener("blur", () => finishSwipe(true), { passive: true });
+  })();
 
   function updateDasborView() {
     try {
@@ -5825,6 +6088,30 @@
       if (pb) pb.textContent = `${pct2d}% 2D`;
       if (ps) ps.textContent = totEv > 0 ? `${hit2d}/${totEv} evaluasi 2D HIT` : "Belum ada evaluasi";
 
+      const radarEl = document.getElementById("dasbor-radar-list");
+      if (radarEl) {
+        const mktMap = {};
+        (db.eval_logs || []).forEach(ev => {
+          const m = ev.pasaran;
+          if (!m) return;
+          if (!mktMap[m]) mktMap[m] = { nama: m, t: 0, h2: 0, hBbfs: 0, hCb: 0 };
+          mktMap[m].t++;
+          if (ev.poltar8_2dHit) mktMap[m].h2++;
+          if (ev.bbfs4dHit) mktMap[m].hBbfs++;
+          if (ev.cbHit) mktMap[m].hCb++;
+        });
+        const rankedRadar = Object.values(mktMap)
+          .sort((a, b) => ((b.h2 + b.hBbfs * 1.5) / b.t) - ((a.h2 + a.hBbfs * 1.5) / a.t) || b.t - a.t)
+          .slice(0, 5);
+        radarEl.innerHTML = rankedRadar.length ? rankedRadar.map((r, idx) => {
+          const p2 = ((r.h2 / r.t) * 100).toFixed(0);
+          const pCb = ((r.hCb / r.t) * 100).toFixed(0);
+          return `<div onclick="selectAlienMarket('${r.nama}'); switchTab('ALIEN');" style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:7px 10px; border-radius:9px; background:rgba(15,23,42,0.72); border:1px solid rgba(251,191,36,0.28); cursor:pointer;">
+            <div style="font-size:11.5px; font-weight:900; color:#f8fafc;">#${idx + 1} ${formatMarketLabel(r.nama)}</div>
+            <div style="font-size:10px; font-family:monospace; font-weight:800; color:#34d399;">2D ${p2}% • CB ${pCb}% <span style="color:#94a3b8;">(${r.t}x)</span></div>
+          </div>`;
+        }).join("") : `<div style="font-size:11px; color:#94a3b8; padding:4px 0;">Belum ada data evaluasi. Pasaran gacor muncul otomatis setelah ada hasil evaluasi.</div>`;
+      }
       const allList = [];
       for (const nama of getActiveSourceMarketKeys()) {
         const info = db.markets[nama];
@@ -5869,12 +6156,6 @@
         }).join("") : `<div style="font-size:11px; color:#94a3b8; text-align:center; padding:10px;">Tidak ada pasaran yang cocok.</div>`;
       }
     } catch (e) {}
-  }
-
-  function updateCounters() {
-    const bRekap = document.getElementById("badge-rekap"), bAlarm = document.getElementById("badge-alarm");
-    if (bRekap) bRekap.textContent = db.rekap_harian.length;
-    if (bAlarm) bAlarm.textContent = alarmLogs.length + db.eval_logs.length;
   }
 
   function formatSecHMS(totalSec) {
@@ -5996,7 +6277,6 @@
     if (q) rows = rows.filter(r => (r.pasaran || "").toUpperCase().includes(q) || (r.tanggal || "").includes(q) || (r.hari || "").toUpperCase().includes(q));
     document.getElementById("rekap-summary-bar").textContent = `Tercatat ${rows.length} keluaran (${dMode === "TODAY" ? "Hari Ini: " + tgl : "Semua Riwayat"})`;
     document.getElementById("rekap-tbody").innerHTML = rows.length ? rows.map(r => `<tr onclick="selectAlienMarket('${r.pasaran}')" style="border-bottom:1px solid #334155; cursor:pointer;"><td style="padding:8px;"><div style="font-weight:700; color:#e2e8f0;">${r.tanggal}</div><div style="font-size:10px; color:#38bdf8;">${r.hari}</div></td><td style="padding:8px; font-family:monospace; color:#cbd5e1;">${r.pukul}</td><td style="padding:8px; font-weight:800; color:#f8fafc;">${formatMarketLabel(r.pasaran)}</td><td style="padding:8px; text-align:right; font-family:monospace; font-size:15px; font-weight:900; color:#fbbf24;">${r.result}</td></tr>`).join("") : `<tr><td colspan="4" style="padding:18px; text-align:center; color:#94a3b8;">Belum ada data pada filter ini.</td></tr>`;
-    updateCounters();
   };
 
   window.copyRekapText = function() {
@@ -6045,6 +6325,34 @@
         <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">Naga 3D</div><b style="color:#d8b4fe;">${pct(nagaHits)}%</b></div>
         <div style="background:rgba(245,158,11,0.12); padding:4px 2px; border-radius:7px; border:1px solid rgba(251,191,36,0.45);"><div style="color:#fde047;">BBFS</div><b style="color:#fbbf24;">${pct(bbfsHits)}%</b></div>
       </div>
+      ${(() => {
+        if (!total) return "";
+        const dayNames = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+        const dayStat = {}, slotStat = { "Dini Hari (00-05)": {h:0,t:0}, "Pagi (06-11)": {h:0,t:0}, "Siang (12-17)": {h:0,t:0}, "Malam (18-23)": {h:0,t:0} };
+        db.eval_logs.forEach(ev => {
+          const isHit = Boolean(ev.poltar8_2dHit || ev.bbfs4dHit || ev.cbHit);
+          const dm = String(ev.tanggal || "").match(/^(\d{2})-(\d{2})-(\d{4})$/);
+          if (dm) {
+            const dt = new Date(parseInt(dm[3],10), parseInt(dm[2],10)-1, parseInt(dm[1],10));
+            const dn = dayNames[dt.getDay()];
+            if (!dayStat[dn]) dayStat[dn] = { h: 0, t: 0 };
+            dayStat[dn].t++; if (isHit) dayStat[dn].h++;
+          }
+          const hm = String(ev.pukul || "").match(/^(\d{1,2}):/);
+          if (hm) {
+            const hr = parseInt(hm[1], 10);
+            const bucket = hr < 6 ? "Dini Hari (00-05)" : (hr < 12 ? "Pagi (06-11)" : (hr < 18 ? "Siang (12-17)" : "Malam (18-23)"));
+            slotStat[bucket].t++; if (isHit) slotStat[bucket].h++;
+          }
+        });
+        const bestDay = Object.entries(dayStat).sort((a,b) => (b[1].h/b[1].t) - (a[1].h/a[1].t) || b[1].h - a[1].h)[0];
+        const bestSlot = Object.entries(slotStat).filter(([,v]) => v.t > 0).sort((a,b) => (b[1].h/b[1].t) - (a[1].h/a[1].t) || b[1].h - a[1].h)[0];
+        if (!bestDay && !bestSlot) return "";
+        return `<div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.14); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; font-size:10px; color:#cbd5e1;">
+          ${bestDay ? `<span>📅 Hari Gacor: <b style="color:#34d399;">${bestDay[0]}</b> (${((bestDay[1].h/bestDay[1].t)*100).toFixed(0)}% • ${bestDay[1].h}/${bestDay[1].t})</span>` : ""}
+          ${bestSlot ? `<span>🕒 Jam Gacor: <b style="color:#38bdf8;">${bestSlot[0]}</b> (${((bestSlot[1].h/bestSlot[1].t)*100).toFixed(0)}% • ${bestSlot[1].h}/${bestSlot[1].t})</span>` : ""}
+        </div>`;
+      })()}
     `;
 
     const badge = (label, ok, detail) => `<span style="display:inline-block; padding:2px 6px; border-radius:5px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.9)" : "rgba(51,65,85,0.75)"}; color:${ok ? "#34d399" : "#94a3b8"};">${ok ? "✓" : "✕"} ${label}: ${detail}</span>`;
@@ -6087,8 +6395,6 @@
         </div>
       </div>`;
     }).join("") : `<div style="text-align:center; padding:14px; color:#94a3b8;">Belum ada catatan evaluasi.</div>`;
-
-    updateCounters();
   };
 
   function updateQuickClosingBar(w) {
@@ -6144,28 +6450,6 @@
 
     const clockEl = document.getElementById("bh-clock");
     if (clockEl) clockEl.textContent = `📅 ${hari}, ${tgl} • 🕒 ${pkl} WIB`;
-
-    const cdEl = document.getElementById("bh-live-countdown");
-    if (cdEl) {
-      let soonestOpen = null;
-      for (const nama of getActiveSourceMarketKeys()) {
-        const info = db.markets[nama];
-        if (!info) continue;
-        const cd = computeMarketCountdown(nama, info, w);
-        if (cd && cd.isOpen && (!soonestOpen || cd.diffCloseSec < soonestOpen.diffCloseSec)) {
-          soonestOpen = cd;
-        }
-      }
-      const actInfo = db.markets[activeAlienMarket];
-      const actCd = actInfo ? computeMarketCountdown(activeAlienMarket, actInfo, w) : null;
-      const parts = [];
-      if (soonestOpen) parts.push(`⏳ Tutup Terdekat: ${soonestOpen.nama} (${formatSecHMS(soonestOpen.diffCloseSec)})`);
-      if (actCd && !actCd.libur) {
-        if (actCd.alreadyResulted) parts.push(`✅ ${actCd.nama}: Result ${actCd.info.last_result || "Keluar"}`);
-        else parts.push(actCd.isOpen ? `🎯 ${actCd.nama}: Tutup ${formatSecHMS(actCd.diffCloseSec)}` : `🎯 ${actCd.nama}: Result ${formatSecHMS(actCd.diffResSec)}`);
-      }
-      cdEl.textContent = parts.join(" • ") || "⏳ Memantau jadwal pasaran 24 jam...";
-    }
 
     const viewJadwal = document.getElementById("view-jadwal");
     if (viewJadwal && viewJadwal.style.display !== "none") {
@@ -6360,10 +6644,114 @@
 
   updateClockLoop();
   setInterval(updateClockLoop, 250);
-  updateCounters();
   if (pollIntervalMs > 0) setTimeout(runOneLiveCycle, 300);
   setTimeout(() => syncFromAppsScriptCloud(true), 1200);
   setInterval(() => syncFromAppsScriptCloud(false), 60000);
+
+  window.toggleFilterNoTwin = function() { filterNoTwin = !filterNoTwin; renderAlienView(); };
+  window.toggleFilterBalancedOE = function() { filterBalancedOE = !filterBalancedOE; renderAlienView(); };
+
+  window.shareOrCopySyncPayload = async function() {
+    const jsonStr = JSON.stringify(db);
+    if (navigator.share) {
+      try {
+        const file = new File([jsonStr], `Sync_Alien_v11_${getTglHariPkl().tgl}.json`, { type: "application/json" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: "Sync ALIEN ENGINE PRO", files: [file] });
+          return;
+        }
+      } catch (e) {}
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(jsonStr);
+        bhNotify("Data sinkronisasi JSON disalin ke clipboard!");
+        return;
+      } catch (e) {}
+    }
+    exportFullDbJson();
+  };
+
+  function updateConnIndicator() {
+    const el = document.getElementById("bh-conn-dot");
+    if (!el) return;
+    if (!navigator.onLine) {
+      el.textContent = "🔴 Offline";
+      el.style.background = "rgba(127,29,29,0.75)";
+      el.style.color = "#fecaca";
+      el.style.borderColor = "#f87171";
+      return;
+    }
+    const ageSec = (Date.now() - lastFeedSuccessTs) / 1000;
+    if (ageSec > 45) {
+      el.textContent = "🟡 Lambat";
+      el.style.background = "rgba(120,53,15,0.65)";
+      el.style.color = "#fde047";
+      el.style.borderColor = "#f59e0b";
+    } else {
+      el.textContent = "📶 Online";
+      el.style.background = "rgba(6,78,59,0.45)";
+      el.style.color = "#34d399";
+      el.style.borderColor = "rgba(16,185,129,0.35)";
+    }
+  }
+  window.addEventListener("online", updateConnIndicator);
+  window.addEventListener("offline", updateConnIndicator);
+  setInterval(updateConnIndicator, 5000);
+
+  let _miniToastTimer = null;
+  window.showMiniToast = function(msg, tone = "ok") {
+    const el = document.getElementById("bh-mini-toast");
+    if (!el) return;
+    clearTimeout(_miniToastTimer);
+    if (tone === "warn") {
+      el.style.background = "rgba(120,53,15,0.96)";
+      el.style.borderColor = "#fbbf24";
+      el.style.color = "#fef3c7";
+    } else if (tone === "info") {
+      el.style.background = "rgba(12,74,110,0.96)";
+      el.style.borderColor = "#38bdf8";
+      el.style.color = "#e0f2fe";
+    } else if (tone === "neutral") {
+      el.style.background = "rgba(30,41,59,0.96)";
+      el.style.borderColor = "#94a3b8";
+      el.style.color = "#f1f5f9";
+    } else {
+      el.style.background = "rgba(6,78,59,0.96)";
+      el.style.borderColor = "#34d399";
+      el.style.color = "#ecfdf5";
+    }
+    el.textContent = msg;
+    el.style.opacity = "1";
+    _miniToastTimer = setTimeout(() => {
+      el.style.opacity = "0";
+    }, 2000);
+  };
+
+  window.forceRefreshFeedNow = async function() {
+    const btn = document.getElementById("btn-force-refresh-feed");
+    if (btn) btn.textContent = "⏳ Menarik...";
+    let ok = false;
+    try {
+      if (typeof runOneLiveCycle === "function") await runOneLiveCycle();
+      lastFeedSuccessTs = Date.now();
+      updateConnIndicator();
+      ok = true;
+      showMiniToast("✅ Feed live diperbarui", "ok");
+    } catch (e) {
+      showMiniToast("⚠️ Gagal menarik feed live", "warn");
+    } finally {
+      if (btn) {
+        if (ok) {
+          btn.textContent = "✅ Terbarui";
+          setTimeout(() => { btn.textContent = "🔄 Refresh"; }, 2000);
+        } else {
+          btn.textContent = "🔄 Refresh";
+        }
+      }
+    }
+  };
+
 })();
 </script>
 
