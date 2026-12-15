@@ -1,0 +1,12 @@
+{
+  "appId": "com.alienengine.pro",
+  "appName": "ALIEN ENGINE PRO",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  }
+}

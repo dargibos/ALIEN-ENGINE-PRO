@@ -1,0 +1,16 @@
+{
+  "name": "alien-engine-pro",
+  "version": "11.0.0",
+  "description": "ALIEN ENGINE PRO - Standalone Android APK Project",
+  "private": true,
+  "scripts": {
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
