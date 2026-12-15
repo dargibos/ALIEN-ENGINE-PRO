@@ -1,0 +1,30 @@
+{
+  "id": "./?app=mesin-alien-v11-sep",
+  "name": "ALIEN ENGINE PRO",
+  "short_name": "ALIEN ENGINE PRO",
+  "description": "Poltar 8 Digit, 5 Sudut Pandang Prediksi & Jadwal Pasaran 24 Jam Real-Time",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "orientation": "any",
+  "background_color": "#020617",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
