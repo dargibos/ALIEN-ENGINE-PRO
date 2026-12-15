@@ -4135,7 +4135,12 @@
     } else activeAlienMarket = cleanName;
     document.getElementById("alien-market-input").value = formatMarketLabel(activeAlienMarket);
     saveUiState();
-    switchTab("ALIEN");
+    if (currentActiveTab === "ALIEN") {
+      renderAlienView();
+      if (typeof updateQuickClosingBar === "function") updateQuickClosingBar(getTglHariPkl().w);
+    } else {
+      switchTab("ALIEN");
+    }
   };
 
   function getMarketResultHitMap(nama) {
@@ -6536,9 +6541,10 @@
     if (typeof savedUiState.topControlsCollapsed === "boolean") {
       toggleTopControlsDrawer(savedUiState.topControlsCollapsed);
     }
-    if (savedUiState.activeTab && ["ALIEN", "JADWAL", "REKAP", "LOG"].includes(savedUiState.activeTab)) {
+    if (savedUiState.activeTab && ["DASBOR", "JADWAL", "REKAP", "LOG"].includes(savedUiState.activeTab)) {
       switchTab(savedUiState.activeTab);
     } else {
+      currentActiveTab = "ALIEN";
       renderAlienView();
     }
     setTimeout(() => {
