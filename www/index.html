@@ -2522,7 +2522,7 @@
       pasaran: keyMkt,
       basedOnLast: saved.basedOnLast || "",
       hasil: hasil4d,
-      poltar8Str: p8.map(arr => arr.join("")).join(" × "),
+      poltar8Str: p8.map(arr => arr.join("")).join("*"),
       hitAs8, hitKop8, hitKep8, hitEko8,
       poltar8_4dHit, poltar8_3dHit, poltar8_2dHit,
       cbMain: saved.cbMain, cbBackup: saved.cbBackup, cbMatches, cbHit,
@@ -3178,13 +3178,14 @@
     let usedPerspective = isEngineLocked() ? (activePerspective || "KONSENSUS") : "KONSENSUS";
     activePerspective = usedPerspective;
 
-    let slotRawScores, mat, basePerspNote, dualFilterStats = null, engTopKBySlot = null;
+    let slotRawScores, auxSlotRaw, mat, basePerspNote, dualFilterStats = null, engTopKBySlot = null;
     if (usedPerspective === "KONSENSUS") {
       const matBase = computeSlotComponentMatrix(learnRiw, globalTrans, recentFocus);
       mat = matBase;
       const combined = Array.from({ length: 4 }, () => Array(10).fill(0));
       const weakVotes = Array.from({ length: 4 }, () => Array(10).fill(0));
       const allEngScores = {};
+      auxSlotRaw = Array.from({ length: 4 }, () => Array(10).fill(0));
       engTopKBySlot = Array.from({ length: 4 }, () => ({}));
       for (const code of ENGINE_CODES_ALL) {
         const resEng = computePerspectiveSlotScores(
@@ -3210,6 +3211,15 @@
             : 1.0;
           return { code, sScore: sScore * trustMult };
         }).sort((a, b) => b.sScore - a.sScore);
+        for (const code of ENGINE_CODES_ALL) {
+          const trustMult = (lr.engineTrust && Array.isArray(lr.engineTrust[code])) ? clampEngineTrust(lr.engineTrust[code][p]) : 1.0;
+          const wSlot = Math.pow(Math.max(0.5, trustMult), 1.2);
+          const arr = allEngScores[code][p];
+          const maxS = Math.max(...arr) || 1;
+          for (let d = 0; d < 10; d++) {
+            auxSlotRaw[p][d] += (arr[d] / maxS) * wSlot;
+          }
+        }
         const topEngines = btResult ? rankedEngines.slice(0, topEngCount) : rankedEngines;
         slotLeaderLabels.push(`${slotNames[p]}:${ENGINE_SHORT_NAMES[topEngines[0].code] || topEngines[0].code}`);
         for (const { code, sScore } of topEngines) {
@@ -3245,7 +3255,10 @@
         }
         // Veto Konsensus: digit yang masuk 2 terbawah di >= 5 dari 10 mesin ditekan 0.72x
         for (let d = 0; d < 10; d++) {
-          if (weakVotes[p][d] >= 5) combined[p][d] *= 0.72;
+          if (weakVotes[p][d] >= 5) {
+            combined[p][d] *= 0.72;
+            auxSlotRaw[p][d] *= 0.72;
+          }
         }
       }
       // Penguat Sinergi 2D (KEP <-> EKOR) khusus 6D & 4D berbasis paito pasangan + Taysen + Jumlah/Selisih
@@ -3316,6 +3329,7 @@
       mat = resSingle.mat;
       basePerspNote = resSingle.perspectiveNote;
       dualFilterStats = resSingle.dualFilterStats;
+      auxSlotRaw = slotRawScores.map(arr => [...arr]);
     }
     let perspectiveNote = basePerspNote;
     if (globalFlowEnabled) {
@@ -3325,9 +3339,14 @@
           const minV = Math.min(...slotRawScores[p]);
           const maxV = Math.max(...slotRawScores[p]);
           const spanV = (maxV - minV) || 1;
+          const minA = Math.min(...auxSlotRaw[p]);
+          const maxA = Math.max(...auxSlotRaw[p]);
+          const spanA = (maxA - minA) || 1;
           for (let d = 0; d < 10; d++) {
             const localNorm = (slotRawScores[p][d] - minV) / spanV;
             slotRawScores[p][d] = localNorm * 0.65 + gFlow.scores[p][d] * 0.35;
+            const auxNorm = (auxSlotRaw[p][d] - minA) / spanA;
+            auxSlotRaw[p][d] = auxNorm * 0.65 + gFlow.scores[p][d] * 0.35;
           }
         }
         perspectiveNote += ` • 🌐 Arus Global 35% (${gFlow.sampleCount} putaran)`;
@@ -3341,14 +3360,20 @@
       );
     });
 
-    const slotProbs = [], slotRankings = [];
+    const slotProbs = [], auxSlotProbs = [], slotRankings = [];
     for (let p = 0; p < 4; p++) {
       const rawScores = [...slotRawScores[p]];
+      const auxRaw = [...auxSlotRaw[p]];
       for (let d = 0; d < 10; d++) {
-        if (paitoMarks[`${nama}_${p}_${d}`]) rawScores[d] += paitoMarks[`${nama}_${p}_${d}`] * 0.75;
+        if (paitoMarks[`${nama}_${p}_${d}`]) {
+          rawScores[d] += paitoMarks[`${nama}_${p}_${d}`] * 0.75;
+          auxRaw[d] += paitoMarks[`${nama}_${p}_${d}`] * 0.75;
+        }
         const streak = (cd.slots[p] && cd.slots[p][d]) ? cd.slots[p][d] : 0;
-        if (streak > 0 && poltarN === 8) {
-          rawScores[d] *= Math.max(0.72, 1 - 0.09 * streak);
+        if (streak > 0) {
+          const multCd = Math.max(0.72, 1 - 0.09 * streak);
+          if (poltarN === 8) rawScores[d] *= multCd;
+          auxRaw[d] *= multCd;
         }
       }
       // Pertajam prioritas baris depan (Top-3 per posisi) tanpa mengubah angka buangan 8D
@@ -3358,9 +3383,17 @@
         else if (idx === 1) rawScores[item.d] *= 1.10;
         else if (idx === 2) rawScores[item.d] *= 1.05;
       });
+      const auxPreRanked = auxRaw.map((s, d) => ({ d, s })).sort((a, b) => b.s - a.s);
+      auxPreRanked.forEach((item, idx) => {
+        if (idx === 0) auxRaw[item.d] *= 1.16;
+        else if (idx === 1) auxRaw[item.d] *= 1.10;
+        else if (idx === 2) auxRaw[item.d] *= 1.05;
+      });
       const total = rawScores.reduce((a, b) => a + b, 0) || 1;
       const probs = rawScores.map(s => s / total);
       slotProbs.push(probs);
+      const auxTotal = auxRaw.reduce((a, b) => a + b, 0) || 1;
+      auxSlotProbs.push(auxRaw.map(s => s / auxTotal));
       slotRankings.push(probs.map((prob, digit) => ({ digit, prob })).sort((a, b) => b.prob - a.prob));
     }
 
@@ -3398,7 +3431,6 @@
         poltar8_2dTop.push({ line: `${k}${e}`, score: slotProbs[2][k] * slotProbs[3][e] * pairBonus * frontMult });
       }
     }
-    poltar8_2dTop.sort((a, b) => b.score - a.score);
 
     const poltar8_3dTop = [];
     for (const kp of poltar8D[1]) {
@@ -3439,7 +3471,7 @@
     const bbfsBaseList = [];
     for (let d = 0; d < 10; d++) {
       let pMissAll = 1.0;
-      for (let p = 0; p < 4; p++) pMissAll *= (1 - slotProbs[p][d]);
+      for (let p = 0; p < 4; p++) pMissAll *= (1 - auxSlotProbs[p][d]);
       bbfsBaseList.push({ digit: d, prob: (1 - pMissAll) * accBoost.cb });
     }
     bbfsBaseList.sort((a, b) => b.prob - a.prob);
@@ -3519,9 +3551,9 @@
           if (riw15Sets[idx].has(a) || riw15Sets[idx].has(b)) either2W += w;
         }
         const pAdj = Math.max(
-          slotProbs[0][a] * slotProbs[1][b],
-          slotProbs[1][a] * slotProbs[2][b],
-          slotProbs[2][a] * slotProbs[3][b]
+          auxSlotProbs[0][a] * auxSlotProbs[1][b],
+          auxSlotProbs[1][a] * auxSlotProbs[2][b],
+          auxSlotProbs[2][a] * auxSlotProbs[3][b]
         );
         if (pAdj > maxAdj2Slot) maxAdj2Slot = pAdj;
         if (straight2W > maxStraight2) maxStraight2 = straight2W;
@@ -3586,8 +3618,8 @@
             if (riw15[idx].includes(abStr) || riw15[idx].includes(bcStr)) sub2W += w;
           }
           const pAdj3 = Math.max(
-            slotProbs[0][a] * slotProbs[1][b] * slotProbs[2][c],
-            slotProbs[1][a] * slotProbs[2][b] * slotProbs[3][c]
+            auxSlotProbs[0][a] * auxSlotProbs[1][b] * auxSlotProbs[2][c],
+            auxSlotProbs[1][a] * auxSlotProbs[2][b] * auxSlotProbs[3][c]
           );
           const chainVal = Math.sqrt(mkScoreGrid[a][b] * mkScoreGrid[b][c]);
           if (pAdj3 > maxAdj3Slot) maxAdj3Slot = pAdj3;
@@ -3640,11 +3672,12 @@
       if (!nagaList.includes(item)) nagaList.push(item);
     }
 
-    // Prioritaskan digit baris depan Poltar (Rank 1-3 per posisi) untuk BBFS
+    const auxTop3Ranks = auxSlotProbs.map(arr => arr.map((prob, digit) => ({ digit, prob })).sort((a, b) => b.prob - a.prob).slice(0, 3).map(z => z.digit));
+    // Prioritaskan digit baris depan (Rank 1-3 per posisi) untuk BBFS
     const bbfsPriorityList = bbfsBaseList.map(x => {
       let frontHits = 0;
       for (let p = 0; p < 4; p++) {
-        const rIdx = poltar8D[p].indexOf(x.digit);
+        const rIdx = auxTop3Ranks[p].indexOf(x.digit);
         if (rIdx === 0) frontHits += 0.22;
         else if (rIdx === 1) frontHits += 0.14;
         else if (rIdx === 2) frontHits += 0.08;
@@ -3659,8 +3692,7 @@
           const d0 = bbfsDigits[i], d1 = bbfsDigits[j], d2 = bbfsDigits[k], d3 = bbfsDigits[l];
           const sum = d0 + d1 + d2 + d3, oddCnt = (d0 % 2) + (d1 % 2) + (d2 % 2) + (d3 % 2);
           if (normalCurveOn && (sum < 11 || sum > 25 || oddCnt === 0 || oddCnt === 4)) continue;
-          const frontMult = slotFrontMult[0][d0] * slotFrontMult[1][d1] * slotFrontMult[2][d2] * slotFrontMult[3][d3];
-          bbfs4dLines.push({ line: `${d0}${d1}${d2}${d3}`, score: slotProbs[0][d0] * slotProbs[1][d1] * slotProbs[2][d2] * slotProbs[3][d3] * frontMult });
+          bbfs4dLines.push({ line: `${d0}${d1}${d2}${d3}`, score: auxSlotProbs[0][d0] * auxSlotProbs[1][d1] * auxSlotProbs[2][d2] * auxSlotProbs[3][d3] });
         }
     bbfs4dLines.sort((a, b) => b.score - a.score);
 
@@ -4187,8 +4219,18 @@
             r2d.push({ line: `${k}${e}`, score: p.slotProbs[2][k] * p.slotProbs[3][e] });
           }
         }
-        r2d.sort((a, b) => b.score - a.score);
         p.poltar8_2dTop = r2d;
+        if (typeof curSnap.cbMain === "number" && p.cbList && p.cbList[0]) p.cbList[0].digit = curSnap.cbMain;
+        if (typeof curSnap.cbBackup === "number" && p.cbList && p.cbList[1]) p.cbList[1].digit = curSnap.cbBackup;
+        if (Array.isArray(curSnap.mkTop) && curSnap.mkTop.length && Array.isArray(p.mkList)) {
+          curSnap.mkTop.forEach((pair, idx) => { if (p.mkList[idx] && Array.isArray(pair)) p.mkList[idx].pair = [...pair]; });
+        }
+        if (Array.isArray(curSnap.nagaTop) && curSnap.nagaTop.length && Array.isArray(p.nagaList)) {
+          curSnap.nagaTop.forEach((tri, idx) => { if (p.nagaList[idx] && Array.isArray(tri)) p.nagaList[idx].triple = [...tri]; });
+        }
+        if (curSnap.bbfsDigits && (isEngineLocked() || isMarketBetMarked(activeAlienMarket))) {
+          p.bbfsDigits = String(curSnap.bbfsDigits).split("").map(Number);
+        }
 
         const r3d = [];
         for (const kp of p.poltar8D[1]) {
@@ -6382,7 +6424,7 @@
             <span style="color:#94a3b8; font-size:9.5px;">${ev.tanggal} ${ev.pukul}</span>
           </div>
         </div>
-        ${ev.poltar8Str ? `<div style="font-size:9.5px; color:#cbd5e1; margin-bottom:4px; font-family:monospace; white-space:nowrap; overflow-x:auto;">Poltar ${pd}D: <b>${ev.poltar8Str}</b></div>` : ""}
+        ${ev.poltar8Str ? `<div style="font-size:9.5px; color:#cbd5e1; margin-bottom:4px; font-family:monospace; white-space:nowrap; overflow-x:auto;">Poltar ${pd}D: <b>${String(ev.poltar8Str).replace(/\s*×\s*/g, "*")}</b></div>` : ""}
         <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-bottom:5px;">
           ${slotCell(`AS`, ev.hitAs8, ev.hasil[0])}
           ${slotCell(`KOP`, ev.hitKop8, ev.hasil[1])}
