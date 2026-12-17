@@ -1,4 +1,4 @@
-const CACHE_NAME = "mesin-alien-v11-sep-cache-v1";
+const CACHE_NAME = "mesin-alien-v11-sep-cache-v2";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {

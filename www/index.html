@@ -37,8 +37,7 @@
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
   #bh-alien-app {
-    background: rgba(11, 17, 32, 0.94) !important;
-    backdrop-filter: blur(12px);
+    background: rgba(11, 17, 32, 0.98) !important;
     border: 1px solid rgba(56, 189, 248, 0.22) !important;
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65) !important;
   }
@@ -181,15 +180,22 @@
     gap: 5px;
   }
   .bh-dasbor-tile:hover { border-color: rgba(52, 211, 153, 0.45); }
+  #bh-alien-app {
+    touch-action: pan-y;
+    overflow-x: hidden;
+  }
   #bh-bottom-nav {
     position: fixed;
     bottom: 10px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
+    -webkit-transform: translate3d(-50%, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    isolation: isolate;
+    touch-action: manipulation;
     width: min(calc(100% - 20px), 780px);
-    background: rgba(10, 15, 28, 0.92);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: rgba(10, 15, 28, 0.98);
     border: 1px solid rgba(148, 163, 184, 0.2);
     border-radius: 18px;
     padding: 6px;
@@ -577,7 +583,7 @@
   }
 
 </style>
-<div id="bh-inline-dialog" style="display:none; position:fixed; inset:0; z-index:1000000; background:rgba(2,6,23,0.78); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:16px;">
+<div id="bh-inline-dialog" style="display:none; position:fixed; inset:0; z-index:1000000; background:rgba(2,6,23,0.88); align-items:center; justify-content:center; padding:16px;">
   <div style="background:#0f172a; border:1.5px solid #38bdf8; border-radius:14px; max-width:380px; width:100%; padding:14px; box-shadow:0 20px 50px rgba(0,0,0,0.8); color:#f8fafc; font-family:inherit;">
     <div id="bh-dlg-title" style="font-size:13px; font-weight:900; color:#38bdf8; margin-bottom:6px;">ℹ️ Informasi</div>
     <div id="bh-dlg-msg" style="font-size:12px; color:#e2e8f0; line-height:1.45; margin-bottom:10px; white-space:pre-wrap; word-break:break-word;"></div>
@@ -590,7 +596,7 @@
 </div>
 <audio id="bh-keepalive-audio" loop playsinline style="display:none;"></audio>
 <div id="bh-alien-app" data-theme="swiss_titanium" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 820px; margin: 0 auto; background: #0b1120; color: #f8fafc; border-radius: 16px; padding: 14px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.45);">
-  <div id="bh-sticky-header" style="position:sticky; top:0; z-index:99980; background:rgba(9,14,26,0.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(148,163,184,0.16); padding:6px 4px 10px 4px; margin:-4px -4px 10px -4px;">
+  <div id="bh-sticky-header" style="position:sticky; top:0; z-index:99980; background:rgba(9,14,26,0.99); border-bottom:1px solid rgba(148,163,184,0.16); padding:6px 4px 10px 4px; margin:-4px -4px 10px -4px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
       <div style="display:flex; align-items:center; gap:7px; min-width:0;">
         <img src="data:image/png;base64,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" alt="ALIEN ENGINE PRO" style="width:32px; height:32px; border-radius:9px; border:1px solid rgba(251,191,36,0.45); object-fit:cover; flex-shrink:0; box-shadow:0 2px 10px rgba(0,0,0,0.4);" />
@@ -882,7 +888,7 @@
 
     <div id="bh-market-banner-wrap" style="position:relative;">
     <div id="alien-market-banner" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding:12px; border-radius:12px; border:1.5px solid #0284c7; margin-bottom:10px;"></div>
-    <div id="bh-market-history-panel" onclick="event.stopPropagation()" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; width:100%; box-sizing:border-box; background:rgba(15,23,42,0.98); backdrop-filter:blur(12px); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.85);">
+    <div id="bh-market-history-panel" onclick="event.stopPropagation()" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; width:100%; box-sizing:border-box; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.85);">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap; margin-bottom:8px;">
         <span id="bh-mh-title" style="font-size:11.5px; font-weight:900; color:#fde047; min-width:0; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📜 RIWAYAT RESULT LENGKAP</span>
         <div style="display:flex; gap:5px; align-items:center; flex-shrink:0; margin-left:auto;">
@@ -1133,7 +1139,7 @@
     const lk = getEngineLockState();
     if (lk && lk.locked) {
       if (lk.perspective) activePerspective = lk.perspective;
-      if ([8, 6, 4].includes(Number(lk.poltarDigitCount))) poltarDigitCount = Number(lk.poltarDigitCount);
+      if ([8, 6, 5, 4].includes(Number(lk.poltarDigitCount))) poltarDigitCount = Number(lk.poltarDigitCount);
       if (db) db.engine_lock = { ...lk };
     }
   }
@@ -1534,7 +1540,15 @@
     return changed;
   }
 
-  function saveState(syncToColab = false, newEntriesPayload = [], historySyncObj = null) {
+  let __bhSaveStateTimer = null;
+  let __bhSaveStatePending = false;
+  function flushSaveStateNow() {
+    if (__bhSaveStateTimer) {
+      clearTimeout(__bhSaveStateTimer);
+      __bhSaveStateTimer = null;
+    }
+    if (!__bhSaveStatePending) return;
+    __bhSaveStatePending = false;
     db.rekap_harian = dedupRekapListJS(db.rekap_harian);
     const alarmsSlice = alarmLogs.slice(0, 500);
     const firedSlice = Array.from(firedAlarmKeys).slice(-800);
@@ -1546,6 +1560,19 @@
       localStorage.setItem(PREF_KEY, JSON.stringify(prefObj));
     } catch (e) {}
     idbSaveAppState({ db, alarmLogs: alarmsSlice, firedAlarms: firedSlice, prefs: prefObj });
+  }
+  window.addEventListener("pagehide", flushSaveStateNow);
+  window.addEventListener("beforeunload", flushSaveStateNow);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushSaveStateNow();
+  });
+
+  function saveState(syncToColab = false, newEntriesPayload = [], historySyncObj = null) {
+    __bhSaveStatePending = true;
+    if (__bhSaveStateTimer) clearTimeout(__bhSaveStateTimer);
+    __bhSaveStateTimer = setTimeout(() => {
+      flushSaveStateNow();
+    }, 600);
     if (syncToColab && LIVE_CFG.inColab && window.google && google.colab && google.colab.kernel) {
       try {
         google.colab.kernel.invokeFunction("bh_alien_save_v10", [JSON.stringify({
@@ -1779,7 +1806,7 @@
       const sinceResSec = (nowSec - resSec + 86400) % 86400;
       if (!hasToday) {
         const isPreCloseOpen = (diffCloseSec <= diffResSec) && (sinceResSec > 14400);
-        const isWaitingResult = (diffCloseSec > diffResSec) && (diffResSec > 60);
+        const isWaitingResult = (diffCloseSec > diffResSec) && (diffResSec > 300);
         if (isPreCloseOpen || isWaitingResult) return false;
       }
       return true;
@@ -2135,8 +2162,14 @@
   function clampEngineTrust(v) {
     return Math.max(0.85, Math.min(1.30, Number(v) || 1.0));
   }
-  function getMarketLearning(nama) {
-    const key = (nama || "").trim().toUpperCase();
+  function getLearningStorageKey(nama, poltarN = null) {
+    const base = (nama || "").trim().toUpperCase();
+    const n = Number(poltarN);
+    if ([6, 5, 4].includes(n)) return `${base}_M${n}`;
+    return base;
+  }
+  function getMarketLearning(nama, poltarN = null) {
+    const key = getLearningStorageKey(nama, poltarN);
     if (!db.learning) db.learning = {};
     if (!db.learning[key]) {
       db.learning[key] = {
@@ -2346,19 +2379,18 @@
     saveState(false);
   }
 
-  function getMarketAccuracyBoost(nama) {
+  function getMarketAccuracyBoost(nama, poltarN = null) {
     const keyMkt = (nama || "").trim().toUpperCase();
-    const mLogs = (db.eval_logs || []).filter(x => x.pasaran === keyMkt).slice(0, 25);
-    if (mLogs.length < 3) return { cb: 1.0, mk: 1.0, naga: 1.0, poltar: 1.0 };
-    const ratio = fn => {
-      const hits = mLogs.filter(fn).length;
-      return 0.88 + (hits / mLogs.length) * 0.32;
-    };
+    const n = [8, 6, 5, 4].includes(Number(poltarN)) ? Number(poltarN) : null;
+    const allMktLogs = (db.eval_logs || []).filter(x => x.pasaran === keyMkt);
+    const mLogs = allMktLogs.slice(0, 25);
+    const modeLogs = n ? allMktLogs.filter(x => (Number(x.poltarDigitCount) || 8) === n).slice(0, 25) : mLogs;
+    const ratio = (arr, fn) => arr.length < 3 ? 1.0 : (0.88 + (arr.filter(fn).length / arr.length) * 0.32);
     return {
-      cb: ratio(x => x.cbHit),
-      mk: ratio(x => x.mkHit),
-      naga: ratio(x => x.nagaHit),
-      poltar: ratio(x => x.poltarHit)
+      cb: ratio(mLogs, x => x.cbHit),
+      mk: ratio(mLogs, x => x.mkHit),
+      naga: ratio(mLogs, x => x.nagaHit),
+      poltar: ratio(modeLogs, x => x.poltarHit || x.poltar8_2dHit)
     };
   }
 
@@ -2423,8 +2455,9 @@
     }
     cd.pairs2d[tail2d] = poltar8_2dHit ? 2 : Math.max(-4, (cd.pairs2d[tail2d] || 0) - 1);
 
-    // SELF-LEARNING & AUTO-RECOVERY: Update bobot komponen & sektor per-posisi otomatis
-    const lr = getMarketLearning(keyMkt);
+    // SELF-LEARNING & AUTO-RECOVERY: Bobot & evaluasi dipisahkan per mode (8D / 6D / 5D / 4D)
+    const savedModeN = [8, 6, 5, 4].includes(Number(saved.poltarDigitCount)) ? Number(saved.poltarDigitCount) : 8;
+    const lr = getMarketLearning(keyMkt, savedModeN);
     const slotHitFlags = [hitAs8, hitKop8, hitKep8, hitEko8];
     for (let p = 0; p < 4; p++) {
       if (slotHitFlags[p]) {
@@ -2933,6 +2966,12 @@
     TIMEWAVE: "Gelombang", ENSEMBLE: "Dewan", DUALFILTER: "Dual-Filter",
     SIKLUS_HARI: "SiklusHari", DELTA_SELISIH: "Delta", KORELASI_SLOT: "Korelasi", REBOUND_TIDUR: "Rebound"
   };
+  const ENGINE_FAMILIES = {
+    FREQ: ["DEFAULT", "ENSEMBLE", "SIKLUS_HARI"],
+    TRANS: ["STRUKTUR", "KORELASI_SLOT", "DELTA_SELISIH"],
+    FILTER: ["ELIMINASI", "DUALFILTER"],
+    WAVE: ["TIMEWAVE", "REBOUND_TIDUR"]
+  };
   const __engineBacktestCache = {};
   function backtestAllEnginesForMarket(nama, riw, info, globalTrans, W, poltarN = 8, maxSteps = 12) {
     if (!Array.isArray(riw) || riw.length < 6) return null;
@@ -2942,10 +2981,13 @@
 
     const results = {};
     let bestEngine = "DEFAULT", bestScore = -1;
+    const recentWindow = Math.min(4, steps);
     for (const code of ENGINE_CODES_ALL) {
       let hit2d = 0, hit3d = 0, hit4d = 0, slotHitsTotal = 0, totalScore = 0;
       const slotScores = [0, 0, 0, 0];
       const slotHits = [0, 0, 0, 0];
+      const recentSlotHits = [0, 0, 0, 0];
+      const recentSlotScore = [0, 0, 0, 0];
       for (let i = 0; i < steps; i++) {
         const tgt = riw[i];
         if (!/^\d{4}$/.test(tgt)) continue;
@@ -2960,16 +3002,23 @@
             h[p] = true;
             slotHits[p]++;
             slotHitsTotal++;
-            if (poltarN === 4) slotScores[p] += (rk < 2 ? 2.15 : 1.75);
-            else if (poltarN === 6) slotScores[p] += (rk < 4 ? 1.7 : 1.35);
-            else slotScores[p] += (rk < 4 ? 1.6 : (rk < 6 ? 1.25 : 1.0));
+            let pts = 1.0;
+            if (poltarN === 4) pts = (rk < 2 ? 2.15 : 1.75);
+            else if (poltarN === 5) pts = (rk < 3 ? 1.92 : 1.55);
+            else if (poltarN === 6) pts = (rk < 4 ? 1.7 : 1.35);
+            else pts = (rk < 4 ? 1.6 : (rk < 6 ? 1.25 : 1.0));
+            slotScores[p] += pts;
+            if (i < recentWindow) {
+              recentSlotHits[p]++;
+              recentSlotScore[p] += pts;
+            }
           }
         }
         const ok2 = h[2] && h[3], ok3 = h[1] && ok2, ok4 = h[0] && ok3;
         if (ok2) {
           hit2d++;
           if (poltarN <= 6) {
-            const jBoost = (poltarN === 4) ? 1.75 : 1.25;
+            const jBoost = (poltarN === 4) ? 1.75 : ((poltarN === 5) ? 1.50 : 1.25);
             slotScores[2] += jBoost;
             slotScores[3] += jBoost;
           }
@@ -2978,9 +3027,16 @@
         if (ok4) hit4d++;
         totalScore += (ok4 ? 4.0 : 0) + (ok3 ? 2.5 : 0) + (ok2 ? 2.0 : 0) + ((h[0] + h[1] + h[2] + h[3]) * 0.45);
       }
+      const slotHotMult = [0, 1, 2, 3].map(p => {
+        if (recentWindow < 3) return 1.0;
+        if (recentSlotHits[p] >= 3) return 1.26;
+        if (recentSlotHits[p] === 2) return 1.14;
+        if (recentSlotHits[p] === 0 && recentWindow >= 4) return 0.82;
+        return 1.0;
+      });
       const pct2d = steps > 0 ? Math.round((hit2d / steps) * 100) : 0;
       const pct4d = steps > 0 ? Math.round((hit4d / steps) * 100) : 0;
-      results[code] = { hit2d, hit3d, hit4d, slotHits, slotScores, slotHitsTotal, pct2d, pct4d, score: totalScore };
+      results[code] = { hit2d, hit3d, hit4d, slotHits, slotScores, slotHotMult, recentSlotHits, slotHitsTotal, pct2d, pct4d, score: totalScore };
       if (totalScore > bestScore) { bestScore = totalScore; bestEngine = code; }
     }
     const out = { bestEngine, bestScore, results, steps };
@@ -3164,15 +3220,16 @@
     const lastDigits = hasData ? last4.split("").map(Number) : [0, 0, 0, 0];
     const globalTrans = buildGlobalTransferStats();
     const cd = getMarketCooldown(nama);
-    const accBoost = getMarketAccuracyBoost(nama);
+    const poltarN = [8, 6, 5, 4].includes(poltarDigitCount) ? poltarDigitCount : 8;
+    const accBoost = getMarketAccuracyBoost(nama, poltarN);
 
     const recentPack = getRecentLearningSlice(info, riw, 3);
     const learnRiw = (recentPack.learnRiw && recentPack.learnRiw.length > 0) ? recentPack.learnRiw : riw;
     const recentFocus = recentPack.focus || [];
     if (hasData) autoTuneMarketIfReady(nama, learnRiw, globalTrans);
-    const lr = getMarketLearning(nama);
+    const lr = getMarketLearning(nama, poltarN);
+    const lrAux = (poltarN === 8) ? lr : getMarketLearning(nama, 8);
     const W = lr.weights;
-    const poltarN = [8, 6, 4].includes(poltarDigitCount) ? poltarDigitCount : 8;
 
     const btResult = hasData ? backtestAllEnginesForMarket(nama, learnRiw, info, globalTrans, W, poltarN, 12) : null;
     let usedPerspective = isEngineLocked() ? (activePerspective || "KONSENSUS") : "KONSENSUS";
@@ -3184,43 +3241,79 @@
       mat = matBase;
       const combined = Array.from({ length: 4 }, () => Array(10).fill(0));
       const weakVotes = Array.from({ length: 4 }, () => Array(10).fill(0));
+      const auxWeakVotes = Array.from({ length: 4 }, () => Array(10).fill(0));
       const allEngScores = {};
       auxSlotRaw = Array.from({ length: 4 }, () => Array(10).fill(0));
       engTopKBySlot = Array.from({ length: 4 }, () => ({}));
+      const allEngAuxScores = {};
       for (const code of ENGINE_CODES_ALL) {
         const resEng = computePerspectiveSlotScores(
           nama, info, learnRiw, recentFocus, globalTrans, code, W, lr.slotLossStreak || [0, 0, 0, 0], matBase
         );
         allEngScores[code] = resEng.slotRawScores;
+        if (poltarN === 8) {
+          allEngAuxScores[code] = resEng.slotRawScores;
+        } else {
+          const resEngAux = computePerspectiveSlotScores(
+            nama, info, learnRiw, recentFocus, globalTrans, code, lrAux.weights, lrAux.slotLossStreak || [0, 0, 0, 0], matBase
+          );
+          allEngAuxScores[code] = resEngAux.slotRawScores;
+        }
         for (let p = 0; p < 4; p++) {
           const rankedEngD = resEng.slotRawScores[p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
           engTopKBySlot[p][code] = rankedEngD.slice(0, poltarN);
           rankedEngD.slice(-2).forEach(d => { weakVotes[p][d]++; });
+          if (poltarN === 8) {
+            rankedEngD.slice(-2).forEach(d => { auxWeakVotes[p][d]++; });
+          } else {
+            const rankedAuxD = allEngAuxScores[code][p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
+            rankedAuxD.slice(-2).forEach(d => { auxWeakVotes[p][d]++; });
+          }
         }
       }
       const slotLeaderLabels = [];
       const slotNames = ["AS", "KOP", "KEP", "EKOR"];
-      const topEngCount = (poltarN === 8) ? 4 : ((poltarN === 6) ? 6 : 5);
+      const topEngCount = (poltarN === 8) ? 6 : ((poltarN === 6) ? 6 : 5);
       for (let p = 0; p < 4; p++) {
         const rankedEngines = ENGINE_CODES_ALL.map(code => {
-          const sScore = (btResult && btResult.results && btResult.results[code] && btResult.results[code].slotScores)
-            ? btResult.results[code].slotScores[p]
-            : 1.0;
+          const resCode = (btResult && btResult.results && btResult.results[code]) ? btResult.results[code] : null;
+          const sScore = (resCode && resCode.slotScores) ? resCode.slotScores[p] : 1.0;
+          const hotMult = (resCode && resCode.slotHotMult) ? resCode.slotHotMult[p] : 1.0;
           const trustMult = (lr.engineTrust && Array.isArray(lr.engineTrust[code]))
             ? clampEngineTrust(lr.engineTrust[code][p])
             : 1.0;
-          return { code, sScore: sScore * trustMult };
+          return { code, sScore: sScore * trustMult * hotMult };
         }).sort((a, b) => b.sScore - a.sScore);
         for (const code of ENGINE_CODES_ALL) {
-          const trustMult = (lr.engineTrust && Array.isArray(lr.engineTrust[code])) ? clampEngineTrust(lr.engineTrust[code][p]) : 1.0;
+          const trustMult = (lrAux.engineTrust && Array.isArray(lrAux.engineTrust[code])) ? clampEngineTrust(lrAux.engineTrust[code][p]) : 1.0;
           const wSlot = Math.pow(Math.max(0.5, trustMult), 1.2);
-          const arr = allEngScores[code][p];
+          const arr = allEngAuxScores[code][p];
           const maxS = Math.max(...arr) || 1;
           for (let d = 0; d < 10; d++) {
             auxSlotRaw[p][d] += (arr[d] / maxS) * wSlot;
           }
         }
-        const topEngines = btResult ? rankedEngines.slice(0, topEngCount) : rankedEngines;
+        // Diversitas 4 Keluarga Rumus: pilih minimal 1 mesin terbaik dari tiap keluarga, lalu lengkapi hingga topEngCount
+        let topEngines = rankedEngines;
+        if (btResult) {
+          const chosen = [];
+          const chosenSet = new Set();
+          for (const famCodes of Object.values(ENGINE_FAMILIES)) {
+            const famBest = rankedEngines.find(e => famCodes.includes(e.code));
+            if (famBest && !chosenSet.has(famBest.code)) {
+              chosen.push(famBest);
+              chosenSet.add(famBest.code);
+            }
+          }
+          for (const eng of rankedEngines) {
+            if (chosen.length >= topEngCount) break;
+            if (!chosenSet.has(eng.code)) {
+              chosen.push(eng);
+              chosenSet.add(eng.code);
+            }
+          }
+          topEngines = chosen.sort((a, b) => b.sScore - a.sScore);
+        }
         slotLeaderLabels.push(`${slotNames[p]}:${ENGINE_SHORT_NAMES[topEngines[0].code] || topEngines[0].code}`);
         for (const { code, sScore } of topEngines) {
           const wSlot = Math.pow(Math.max(1.0, sScore), 1.4);
@@ -3230,45 +3323,66 @@
             combined[p][d] += (arr[d] / maxS) * wSlot;
           }
         }
-        // Khusus mode 6D & 4D: Voting Peringkat Top-K + Jangkar Top-3 + Pangkas Digit Mati (8D tetap tidak disentuh)
-        if (poltarN <= 6) {
-          const topKVotes = Array(10).fill(0);
-          const top3Votes = Array(10).fill(0);
-          const botCutVotes = Array(10).fill(0);
-          const botCutCount = (poltarN === 4) ? 5 : 4;
-          const cutThresh = (poltarN === 4) ? 5 : 6;
-          for (const code of ENGINE_CODES_ALL) {
-            const sortedAll = allEngScores[code][p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
-            sortedAll.slice(0, poltarN).forEach(d => { topKVotes[d]++; });
-            sortedAll.slice(0, 3).forEach(d => { top3Votes[d]++; });
-            sortedAll.slice(-botCutCount).forEach(d => { botCutVotes[d]++; });
+        // Voting Peringkat Top-K + Jangkar Top-3 + Konsistensi + Pangkas Digit Lemah untuk 8D, 6D, dan 4D
+        const topKVotes = Array(10).fill(0);
+        const top3Votes = Array(10).fill(0);
+        const botCutVotes = Array(10).fill(0);
+        const botCutCount = (poltarN <= 5) ? 5 : ((poltarN === 6) ? 4 : 2);
+        const cutThresh = (poltarN <= 5) ? 5 : 6;
+        for (const code of ENGINE_CODES_ALL) {
+          const sortedAll = allEngScores[code][p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
+          sortedAll.slice(0, poltarN).forEach(d => { topKVotes[d]++; });
+          sortedAll.slice(0, 3).forEach(d => { top3Votes[d]++; });
+          sortedAll.slice(-botCutCount).forEach(d => { botCutVotes[d]++; });
+        }
+        const voteWeight = (poltarN === 8) ? (p >= 2 ? 0.42 : 0.30) : (p >= 2 ? 0.78 : 0.52);
+        const anchorWeight = (poltarN === 8) ? (p >= 2 ? 0.16 : 0.10) : (p >= 2 ? 0.28 : 0.18);
+        for (let d = 0; d < 10; d++) {
+          const top3Bonus = (top3Votes[d] >= 3) ? (top3Votes[d] / ENGINE_CODES_ALL.length) * anchorWeight : 0;
+          combined[p][d] *= (1 + (topKVotes[d] / ENGINE_CODES_ALL.length) * voteWeight + top3Bonus);
+          if (poltarN === 6) {
+            if (topKVotes[d] >= 6) combined[p][d] *= 1.08;
+            else if (topKVotes[d] <= 2) combined[p][d] *= 0.93;
+          } else if (poltarN === 5) {
+            if (topKVotes[d] >= 5) combined[p][d] *= 1.09;
+            else if (top3Votes[d] >= 4) combined[p][d] *= 1.10;
+            else if (topKVotes[d] <= 2) combined[p][d] *= 0.92;
+          } else if (poltarN === 4) {
+            if (top3Votes[d] >= 4) combined[p][d] *= 1.12;
           }
-          const voteWeight = (p >= 2) ? 0.78 : 0.52;
-          const anchorWeight = (p >= 2) ? 0.28 : 0.18;
-          for (let d = 0; d < 10; d++) {
-            const top3Bonus = (top3Votes[d] >= 3) ? (top3Votes[d] / ENGINE_CODES_ALL.length) * anchorWeight : 0;
-            combined[p][d] *= (1 + (topKVotes[d] / ENGINE_CODES_ALL.length) * voteWeight + top3Bonus);
-            if (botCutVotes[d] >= cutThresh) {
-              combined[p][d] *= (p >= 2 ? (poltarN === 4 ? 0.70 : 0.75) : 0.82);
-            }
+          if (botCutVotes[d] >= cutThresh) {
+            if (poltarN === 8) combined[p][d] *= (p >= 2 ? 0.84 : 0.88);
+            else if (poltarN === 6) combined[p][d] *= (p >= 2 ? 0.75 : 0.82);
+            else if (poltarN === 5) combined[p][d] *= (p >= 2 ? 0.70 : 0.79);
+            else combined[p][d] *= (p >= 2 ? 0.65 : 0.76);
           }
         }
-        // Veto Konsensus: digit yang masuk 2 terbawah di >= 5 dari 10 mesin ditekan 0.72x
+        // Veto Konsensus bertingkat untuk Poltar (auxSlotRaw tetap terisolasi di 0.72x)
         for (let d = 0; d < 10; d++) {
-          if (weakVotes[p][d] >= 5) {
-            combined[p][d] *= 0.72;
+          if (weakVotes[p][d] >= 7) {
+            combined[p][d] *= 0.62;
+          } else if (weakVotes[p][d] >= 5) {
+            combined[p][d] *= 0.74;
+          }
+          if (auxWeakVotes[p][d] >= 5) {
             auxSlotRaw[p][d] *= 0.72;
           }
         }
       }
-      // Penguat Sinergi 2D (KEP <-> EKOR) khusus 6D & 4D berbasis paito pasangan + Taysen + Jumlah/Selisih
-      if (poltarN <= 6 && hasData && riw.length >= 4) {
+      // Penguat Sinergi Lintas Posisi: 8D (2D ringan), 6D (2D + 3D KOP<->KEP), 4D (AS<->KOP + KOP<->KEP + KEP<->EKOR)
+      if (hasData && riw.length >= 4) {
         const pairW = Array.from({ length: 10 }, () => Array(10).fill(0));
+        const pairKopKep = Array.from({ length: 10 }, () => Array(10).fill(0));
+        const pairAsKop = Array.from({ length: 10 }, () => Array(10).fill(0));
         const sum15 = Array(10).fill(0), diff15 = Array(10).fill(0);
         riw.slice(0, 60).forEach((dr, idx) => {
           if (!/^\d{4}$/.test(dr)) return;
+          const a = parseInt(dr[0], 10), ko = parseInt(dr[1], 10);
           const k = parseInt(dr[2], 10), e = parseInt(dr[3], 10);
-          pairW[k][e] += Math.pow(0.96, idx);
+          const wDecay = Math.pow(0.96, idx);
+          pairW[k][e] += wDecay;
+          pairKopKep[ko][k] += wDecay;
+          pairAsKop[a][ko] += wDecay;
           if (idx < 15) { sum15[(k + e) % 10]++; diff15[Math.abs(k - e)]++; }
         });
         const lTail = parseInt(last4.slice(2, 4), 10);
@@ -3277,6 +3391,7 @@
         const topEko = combined[3].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
         const topKep = combined[2].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
         const kepBoost = Array(10).fill(1.0), ekoBoost = Array(10).fill(1.0);
+        const synCap2D = (poltarN === 8) ? 0.12 : 0.22;
         for (let k = 0; k < 10; k++) {
           let bestSyn = 0;
           for (const e of topEko) {
@@ -3286,7 +3401,7 @@
             if (syn > bestSyn) bestSyn = syn;
           }
           if (k === tayK || k === INDEX_MAP[lastDigits[2]] || k === ML_MAP[lastDigits[2]]) bestSyn += 0.04;
-          kepBoost[k] = 1.0 + Math.min(0.22, bestSyn);
+          kepBoost[k] = 1.0 + Math.min(synCap2D, bestSyn);
         }
         for (let e = 0; e < 10; e++) {
           let bestSyn = 0;
@@ -3297,30 +3412,46 @@
             if (syn > bestSyn) bestSyn = syn;
           }
           if (e === tayE || e === INDEX_MAP[lastDigits[3]] || e === ML_MAP[lastDigits[3]]) bestSyn += 0.04;
-          ekoBoost[e] = 1.0 + Math.min(0.22, bestSyn);
+          ekoBoost[e] = 1.0 + Math.min(synCap2D, bestSyn);
         }
         for (let d = 0; d < 10; d++) {
           combined[2][d] *= kepBoost[d];
           combined[3][d] *= ekoBoost[d];
         }
+        if (poltarN <= 6) {
+          const topKop = combined[1].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
+          for (let ko = 0; ko < 10; ko++) {
+            let best3D = 0;
+            for (const k of topKep) best3D = Math.max(best3D, Math.min(0.12, pairKopKep[ko][k] * 0.045));
+            combined[1][ko] *= (1.0 + best3D);
+          }
+          if (poltarN <= 5) {
+            for (let a = 0; a < 10; a++) {
+              let bestFront = 0;
+              for (const ko of topKop) bestFront = Math.max(bestFront, Math.min(0.14, pairAsKop[a][ko] * 0.05));
+              combined[0][a] *= (1.0 + bestFront);
+            }
+          }
+        }
       }
       if (poltarN <= 6) {
         const sniperScores = computePrecision6D4DScores(nama, learnRiw, globalTrans, poltarN, lr);
+        const sWeight = (poltarN === 4) ? 0.58 : ((poltarN === 5) ? 0.60 : 0.62);
+        const cWeight = 1.0 - sWeight;
         for (let p = 0; p < 4; p++) {
           const mnC = Math.min(...combined[p]), mxC = Math.max(...combined[p]), spC = (mxC - mnC) || 1;
           const mnS = Math.min(...sniperScores[p]), mxS = Math.max(...sniperScores[p]), spS = (mxS - mnS) || 1;
           for (let d = 0; d < 10; d++) {
             const cNorm = (combined[p][d] - mnC) / spC;
             const sNorm = (sniperScores[p][d] - mnS) / spS;
-            // 75% Sniper Presisi 6D/4D + 25% Komando 10-Mesin
-            combined[p][d] = 0.05 + (sNorm * 0.75 + cNorm * 0.25);
+            combined[p][d] = 0.05 + (sNorm * sWeight + cNorm * cWeight);
           }
         }
       }
       slotRawScores = combined;
       basePerspNote = (poltarN <= 6)
-        ? `🎯 Sniper Presisi ${poltarN}D (Markov 2-Langkah + Transformasi Adaptif + Sinergi 4-Slot)`
-        : `Komando 10-Mesin (Top-4/Posisi + Veto) • ${slotLeaderLabels.join(" • ")}`;
+        ? `🔄 Konsensus Sniper ${poltarN}D • Pola Terbalik (Ambil Peringkat Bawah + Sinergi 4-Slot)`
+        : `⚡ Konsensus Pro 8D (Diversitas 4-Keluarga + Hot-Streak + Voting 10-Mesin) • ${slotLeaderLabels.join(" • ")}`;
     } else {
       const resSingle = computePerspectiveSlotScores(
         nama, info, learnRiw, recentFocus, globalTrans, usedPerspective, W, lr.slotLossStreak || [0, 0, 0, 0]
@@ -3397,10 +3528,11 @@
       slotRankings.push(probs.map((prob, digit) => ({ digit, prob })).sort((a, b) => b.prob - a.prob));
     }
 
-    // POLTAR 8D / 6D / 4D PER POSISI (AS, KOP, KEPALA, EKOR)
-    const poltar8D = slotRankings.map(r => r.slice(0, poltarN).map(x => x.digit));
-    const poltar8Weak = slotRankings.map(r => r.slice(poltarN, 10).map(x => x.digit));
-    const poltar8SlotProb = slotRankings.map(r => r.slice(0, poltarN).reduce((acc, x) => acc + x.prob, 0));
+    // POLTAR 8D / 6D / 4D PER POSISI (AS, KOP, KEPALA, EKOR) — 6D & 4D memakai pola terbalik
+    const orderedRankings = slotRankings.map(r => (poltarN <= 6) ? [...r].reverse() : r);
+    const poltar8D = orderedRankings.map(r => r.slice(0, poltarN).map(x => x.digit));
+    const poltar8Weak = orderedRankings.map(r => r.slice(poltarN, 10).map(x => x.digit));
+    const poltar8SlotProb = orderedRankings.map(r => r.slice(0, poltarN).reduce((acc, x) => acc + x.prob, 0));
 
     // Bobot prioritas angka baris depan (Rank 0, 1, 2 di setiap posisi Poltar)
     const slotFrontMult = Array.from({ length: 4 }, () => Array(10).fill(1.0));
@@ -3912,7 +4044,7 @@
     if (isEngineLocked() && Number(n) !== Number(poltarDigitCount)) {
       return showMiniToast("🔒 Buka kunci dulu untuk pindah 8D/6D/4D", "warn");
     }
-    poltarDigitCount = [8, 6, 4].includes(n) ? n : 8;
+    poltarDigitCount = [8, 6, 5, 4].includes(n) ? n : 8;
     saveUiState();
     renderAlienView();
     showMiniToast(`🎯 Mode Poltar: ${poltarDigitCount}D`, "ok");
@@ -4008,8 +4140,13 @@
       delete db.bet_marks[key];
     } else {
       db.bet_marks[key] = true;
-      if (db.markets && db.markets[key] && db.markets[key].riwayat && db.markets[key].riwayat.length > 0) {
-        persistPredictionSnapshot(computeAlienPrediction(key), true, false);
+      const existingSnap = db.saved_preds && db.saved_preds[key];
+      const hasValidSnap = existingSnap && !existingSnap.evaluatedFor && Array.isArray(existingSnap.poltar8D) && existingSnap.poltar8D.length === 4;
+      if (!hasValidSnap && db.markets && db.markets[key] && db.markets[key].riwayat && db.markets[key].riwayat.length > 0) {
+        const snapSource = (lastComputedPred && lastComputedPred.nama === key && lastComputedPred.hasData)
+          ? lastComputedPred
+          : computeAlienPrediction(key);
+        persistPredictionSnapshot(snapSource, false, false);
       }
     }
     saveState(true);
@@ -4427,7 +4564,7 @@
           <div style="font-size:14px; font-weight:900; color:#fbbf24; margin-bottom:5px;">🎯 POLTAR ${pN} DIGIT (AS • KOP • KEP • EKOR)</div>
           <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; margin-bottom:5px;">
             <div style="display:inline-flex; align-items:center; gap:4px;">
-              ${[8, 6, 4].map(n => {
+              ${[8, 6, 5, 4].map(n => {
                 const isAct = pN === n;
                 const lockedOther = isEngineLocked() && !isAct;
                 return `<button onclick="setPoltarDigitCount(${n})" style="padding:3px 9px; border-radius:6px; border:1px solid ${lockedOther ? "#475569" : "#fbbf24"}; background:${isAct ? "#fbbf24" : "#0f172a"}; color:${isAct ? "#0f172a" : (lockedOther ? "#64748b" : "#fde047")}; font-size:10px; font-weight:900; cursor:${lockedOther ? "not-allowed" : "pointer"}; opacity:${lockedOther ? "0.45" : "1"};">${n}D${(isEngineLocked() && isAct) ? " 🔒" : ""}</button>`;
@@ -4749,6 +4886,7 @@
         const prev = db.markets[candUp] ? db.markets[candUp].last_result : "";
         const rKey = `${candUp}|${tglNow}|${hasil}`;
         if (prev !== hasil && !existingKeys.has(rKey)) {
+          if (!bypassGate && db.markets[candUp] && !validasiTanggalDanJadwalJS(db.markets[candUp], lookSlice + " " + clean.slice(Math.max(0, si * 10), Math.min(clean.length, si * 10 + 180)), "", w)) { blocked++; continue; }
           entries.push({ id: `${candUp}_${tglNow}_${pkl}_${hasil}`, tanggal: tglNow, hari: hariNow, pukul: pkl, pasaran: candUp, result: hasil, jam_jadwal: jRes, jam_tutup: jTutup, jadwal: jadwalFound, sumber: sourceLabel });
           existingKeys.add(rKey);
         }
@@ -5206,28 +5344,50 @@
     }
     setMaintenanceBanner(false);
     const actuallyNew = [], evalResults = [];
-    const existingKeys = new Set(db.rekap_harian.map(x => `${x.pasaran}|${x.tanggal}|${x.result}`));
+    const existingKeys = new Set((db.rekap_harian || []).map(x => {
+      const pUp = String(x.pasaran || "").trim().toUpperCase();
+      const tNorm = normalizeDateIsoJS(x.tanggal || "") || String(x.tanggal || "").trim();
+      const rTrim = String(x.result || "").trim();
+      return `${pUp}|${tNorm}|${rTrim}`;
+    }));
+    const existingMarketDates = new Set((db.rekap_harian || []).map(x => {
+      const pUp = String(x.pasaran || "").trim().toUpperCase();
+      const tNorm = normalizeDateIsoJS(x.tanggal || "") || String(x.tanggal || "").trim();
+      return `${pUp}|${tNorm}`;
+    }));
     let histChanged = false;
     const { iso: todayIso } = getTglHariPkl(), nowTs = Date.now();
 
     const isManualSource = ["Riwayat-ALIEN", "Input-Manual", "Tempel-Riwayat"].includes(sourceLabel);
+    const evaluatedInBatch = new Set();
     (newEntries || []).forEach(ent => {
       const nama = (ent.pasaran || "").trim().toUpperCase();
-      if (!nama || !/^\d{4}$/.test(String(ent.result || "").trim())) return;
+      const entRes = String(ent.result || "").trim();
+      if (!nama || !/^\d{4}$/.test(entRes)) return;
       const entIso = normalizeDateIsoJS(ent.tanggal || "");
-      if (!isManualSource && LIVE_CFG.onlyTodayDate && entIso && /^\d{4}-\d{2}-\d{2}$/.test(entIso) && entIso !== todayIso) return;
+      if (!isManualSource && LIVE_CFG.onlyTodayDate) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(entIso) || entIso !== todayIso) return;
+      }
       if (!db.markets[nama]) {
         db.markets[nama] = { jadwal: "TIAP HARI", jam_result: ent.jam_jadwal || "00:00", jam_tutup: "00:00:00 WIB", last_result: "", riwayat: [], paito_hist: [], last_update_tgl: "", last_update_pkl: "" };
       }
       const mObj = db.markets[nama];
       normalizeMarketData(mObj);
-      const rKey = `${nama}|${ent.tanggal}|${ent.result}`;
-      if (mObj.last_result !== ent.result && !existingKeys.has(rKey)) {
+      const targetTglKey = entIso || String(ent.tanggal || "").trim();
+      const rKey = `${nama}|${targetTglKey}|${entRes}`;
+      const dKey = `${nama}|${targetTglKey}`;
+      const alreadyInPaito = (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && pr.res === entRes);
+      const alreadyHasDateResult = !isManualSource && (
+        existingMarketDates.has(dKey) ||
+        (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && /^\d{4}$/.test(String(pr.res || "").trim()))
+      );
+      if (mObj.last_result !== entRes && !existingKeys.has(rKey) && !alreadyInPaito && !alreadyHasDateResult && !evaluatedInBatch.has(dKey)) {
+        evaluatedInBatch.add(dKey);
         if (!db.saved_preds[nama] && mObj.riwayat.length > 0) {
           persistPredictionSnapshot(computeAlienPrediction(nama), false, true);
         }
-        const evRes = evaluatePredictionAgainstResult(nama, ent.result, false, { tanggal: ent.tanggal, pukul: ent.pukul, sumber: ent.sumber || sourceLabel }, false);
-        if (evRes) evalResults.push({ pasaran: nama, result: ent.result, ...evRes });
+        const evRes = evaluatePredictionAgainstResult(nama, entRes, false, { tanggal: ent.tanggal, pukul: ent.pukul, sumber: ent.sumber || sourceLabel }, false);
+        if (evRes) evalResults.push({ pasaran: nama, result: entRes, ...evRes });
       }
     });
 
@@ -5256,15 +5416,25 @@
 
     (newEntries || []).forEach((ent, idx) => {
       const nama = (ent.pasaran || "").trim().toUpperCase();
-      if (!nama) return;
+      const entRes = String(ent.result || "").trim();
+      if (!nama || !/^\d{4}$/.test(entRes)) return;
       const entIso2 = normalizeDateIsoJS(ent.tanggal || "");
-      if (!isManualSource && LIVE_CFG.onlyTodayDate && entIso2 && /^\d{4}-\d{2}-\d{2}$/.test(entIso2) && entIso2 !== todayIso) return;
+      if (!isManualSource && LIVE_CFG.onlyTodayDate) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(entIso2) || entIso2 !== todayIso) return;
+      }
       const mObj = db.markets[nama];
       normalizeMarketData(mObj);
-      const rKey = `${nama}|${ent.tanggal}|${ent.result}`;
-      if (mObj.last_result !== ent.result && !existingKeys.has(rKey)) {
-        const targetIso = entIso2 || normalizeDateIsoJS(ent.tanggal) || todayIso;
-        const targetTglKey = targetIso || String(ent.tanggal || "").trim();
+      const targetIso = entIso2 || normalizeDateIsoJS(ent.tanggal) || todayIso;
+      const targetTglKey = entIso2 || String(ent.tanggal || "").trim() || targetIso;
+      const rKey = `${nama}|${targetTglKey}|${entRes}`;
+      const dKey = `${nama}|${targetTglKey}`;
+      const alreadyInPaito = (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && pr.res === entRes);
+      const alreadyHasDateResult = !isManualSource && (
+        existingMarketDates.has(dKey) ||
+        (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && /^\d{4}$/.test(String(pr.res || "").trim()))
+      );
+      if (mObj.last_result !== entRes && !existingKeys.has(rKey) && !alreadyInPaito && !alreadyHasDateResult) {
+        if (!isManualSource) existingMarketDates.add(dKey);
         mObj.last_update_tgl = ent.tanggal;
         mObj.last_update_pkl = ent.pukul;
         mObj.paito_hist = (mObj.paito_hist || []).filter(pr => !(pr.tgl === targetIso && pr.res !== ent.result));
@@ -5362,8 +5532,8 @@
         if (typeof window.__bhLiveCycleCount !== "number") window.__bhLiveCycleCount = 0;
         window.__bhLiveCycleCount++;
         const urls = getActiveSourceUrls();
-        // Setiap 3 siklus, geser urutan pengecekan agar URL cadangan (wap.html / lastnumber) juga ikut terpantau jika lebih cepat update
-        const orderedUrls = (urls.length > 1 && window.__bhLiveCycleCount % 3 === 0)
+        // Aman merotasi URL utama & cadangan tiap 2 siklus agar result tercepat langsung masuk (anti-double tetap dikunci 1 pasaran = 1 result/tanggal)
+        const orderedUrls = (urls.length > 1 && window.__bhLiveCycleCount % 2 === 0)
           ? [urls[1], urls[0], ...urls.slice(2)]
           : urls;
         for (const u of orderedUrls) {
@@ -5565,7 +5735,7 @@
 
   document.addEventListener("visibilitychange", function() {
     if (document.hidden) {
-      saveState(false);
+      if (typeof flushSaveStateNow === "function") flushSaveStateNow();
       saveUiState();
     } else {
       if (pollIntervalMs > 0) runOneLiveCycle();
@@ -5909,6 +6079,7 @@
     _scrollTopRaf = requestAnimationFrame(step);
   }
   window.switchTab = function(tabName) {
+    if (typeof window.__bhResetSwipeViews === "function") window.__bhResetSwipeViews();
     const targetTab = tabName || "ALIEN";
     const nowTs = Date.now();
     const isSameTab = (currentActiveTab === targetTab);
@@ -5976,8 +6147,8 @@
     window.addEventListener("resize", () => updateBottomNavIndicator(getCurrentNavIndex(), true), { passive: true });
     const SWIPE_TABS = ["DASBOR", "ALIEN", "LOG"];
     let sx = 0, sy = 0, st = 0, lastDx = 0;
-    let ignoreSwipe = false, intentDecided = false, dragLocked = false;
-    let activeEl = null, cleanupTid = null;
+    let ignoreSwipe = false, dragAxis = null; // null | "x" | "y"
+    let activeEl = null, cleanupTid = null, watchdogTid = null, activeTouchId = null;
 
     function isHorizontallyScrollable(el) {
       let cur = el;
@@ -5986,7 +6157,7 @@
           const tag = cur.tagName;
           if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "OPTION") return true;
           const id = cur.id || "";
-          if (id === "bh-notif-history-panel" || id === "bh-buah-list-panel" || id === "bh-top-controls-drawer" || id === "bh-sources-panel" || id === "bh-paste-panel" || id === "bh-diag-panel") return true;
+          if (id === "bh-bottom-nav" || id === "bh-notif-history-panel" || id === "bh-buah-list-panel" || id === "bh-top-controls-drawer" || id === "bh-sources-panel" || id === "bh-paste-panel" || id === "bh-diag-panel") return true;
           const cs = window.getComputedStyle(cur);
           if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && cur.scrollWidth > cur.clientWidth + 4) return true;
         }
@@ -6003,6 +6174,23 @@
       el.style.willChange = "";
     }
 
+    function clearWatchdog() {
+      if (watchdogTid) { clearTimeout(watchdogTid); watchdogTid = null; }
+    }
+
+    function resetAllViewsAndNav() {
+      if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
+      clearWatchdog();
+      dragAxis = null;
+      ignoreSwipe = false;
+      activeEl = null;
+      activeTouchId = null;
+      lastDx = 0;
+      SWIPE_TABS.forEach(t => clearElAnim(document.getElementById("view-" + t.toLowerCase())));
+      updateBottomNavIndicator(getCurrentNavIndex(), false);
+    }
+    window.__bhResetSwipeViews = resetAllViewsAndNav;
+
     function getTargetTab(dx) {
       const idx = SWIPE_TABS.indexOf(currentActiveTab);
       if (idx === -1) return dx > 0 ? "DASBOR" : "ALIEN";
@@ -6011,103 +6199,266 @@
       return null;
     }
 
+    function armWatchdog() {
+      clearWatchdog();
+      // Last-resort safeguard if Android WebView/Canvas swallows touchend/touchcancel
+      watchdogTid = setTimeout(() => {
+        if (dragAxis === "x" && activeEl) finishSwipe(true);
+      }, 950);
+    }
+
+    function snapBackEl(el) {
+      if (!el) return;
+      el.style.transition = "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)";
+      el.style.transform = "translate3d(0, 0, 0)";
+      el.style.opacity = "1";
+      updateBottomNavIndicator(getCurrentNavIndex(), false);
+      const done = () => {
+        el.removeEventListener("transitionend", done);
+        if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
+        clearElAnim(el);
+      };
+      el.addEventListener("transitionend", done, { once: true });
+      if (cleanupTid) clearTimeout(cleanupTid);
+      cleanupTid = setTimeout(done, 210);
+    }
+
     app.addEventListener("touchstart", (e) => {
-      if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
-      if (activeEl) clearElAnim(activeEl);
+      resetAllViewsAndNav();
       if (!e.touches || e.touches.length !== 1) {
         ignoreSwipe = true;
-        dragLocked = false;
         return;
       }
       const t = e.touches[0];
+      activeTouchId = t.identifier;
       sx = t.clientX;
       sy = t.clientY;
       lastDx = 0;
       st = Date.now();
-      intentDecided = false;
-      dragLocked = false;
+      dragAxis = null;
       ignoreSwipe = isHorizontallyScrollable(e.target);
       activeEl = document.getElementById("view-" + currentActiveTab.toLowerCase());
-    }, { passive: true });
+    }, { passive: true, capture: true });
 
     app.addEventListener("touchmove", (e) => {
-      if (ignoreSwipe || !e.touches || e.touches.length !== 1 || !activeEl) return;
+      if (!e.touches || e.touches.length === 0) {
+        finishSwipe(true);
+        return;
+      }
+      if (ignoreSwipe || e.touches.length !== 1 || !activeEl) return;
       const t = e.touches[0];
+      if (activeTouchId !== null && t.identifier !== activeTouchId) return;
       const dx = t.clientX - sx;
       const dy = t.clientY - sy;
-      lastDx = dx;
-      if (!intentDecided) {
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-        intentDecided = true;
-        if (Math.abs(dy) >= Math.abs(dx) * 0.9) {
+      const absDx = Math.abs(dx);
+      const absDy = Math.abs(dy);
+
+      // Axis-lock: once decided, stays locked until finger lifts
+      if (dragAxis === null) {
+        if (absDx < 14 && absDy < 14) return;
+        if (absDx > absDy * 1.35) {
+          dragAxis = "x";
+        } else {
+          dragAxis = "y";
           ignoreSwipe = true;
           return;
         }
-        dragLocked = true;
-        activeEl.style.willChange = "transform, opacity";
       }
-      if (!dragLocked) return;
+      if (dragAxis !== "x") return;
+
+      // Freeze vertical scrolling completely while sliding horizontally
+      if (e.cancelable) e.preventDefault();
+      lastDx = dx;
+      armWatchdog();
+
       const hasTarget = !!getTargetTab(dx);
-      const damp = hasTarget ? 0.78 : 0.22;
-      const shift = Math.round(dx * damp);
-      const op = hasTarget ? Math.max(0.55, 1 - Math.abs(dx) / 360) : Math.max(0.85, 1 - Math.abs(dx) / 600);
+      const damp = hasTarget ? 0.48 : 0.14;
+      const maxShift = hasTarget ? 96 : 26;
+      const shift = Math.max(-maxShift, Math.min(maxShift, Math.round(dx * damp)));
+
       activeEl.style.transition = "none";
       activeEl.style.transform = `translate3d(${shift}px, 0, 0)`;
-      activeEl.style.opacity = String(op);
+      activeEl.style.opacity = "1";
 
       const baseIdx = getCurrentNavIndex();
       const dragSpan = Math.max(220, (app.clientWidth || 360) * 0.72);
       const frac = Math.max(-1, Math.min(1, -dx / dragSpan));
-      updateBottomNavIndicator(baseIdx + (hasTarget ? frac : frac * 0.18), true);
-    }, { passive: true });
+      const clampedIdx = Math.max(0, Math.min(SWIPE_TABS.length - 1, baseIdx + (hasTarget ? frac : frac * 0.15)));
+      updateBottomNavIndicator(clampedIdx, true);
+    }, { passive: false, capture: true });
 
     function finishSwipe(forceReset) {
-      if (!dragLocked || !activeEl) {
-        dragLocked = false;
-        if (forceReset && activeEl) clearElAnim(activeEl);
-        return;
-      }
-      dragLocked = false;
+      clearWatchdog();
+      const wasHorizontal = (dragAxis === "x");
       const el = activeEl;
       const dx = forceReset ? 0 : lastDx;
+      dragAxis = null;
+      ignoreSwipe = false;
+      activeEl = null;
+      activeTouchId = null;
+      lastDx = 0;
+
+      if (!wasHorizontal || !el) {
+        if (forceReset) resetAllViewsAndNav();
+        return;
+      }
       const dt = Date.now() - st;
       const targetTab = getTargetTab(dx);
-      const shouldSwitch = !forceReset && !!targetTab && (Math.abs(dx) >= 52 || (dt < 260 && Math.abs(dx) >= 34));
+      const shouldSwitch = !forceReset && !!targetTab && (Math.abs(dx) >= 60 || (dt < 260 && Math.abs(dx) >= 38));
 
       if (!shouldSwitch) {
-        void el.offsetWidth;
-        el.style.transition = "transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
-        requestAnimationFrame(() => {
-          el.style.transform = "translate3d(0, 0, 0)";
-          el.style.opacity = "1";
-          updateBottomNavIndicator(getCurrentNavIndex(), false);
-        });
-        cleanupTid = setTimeout(() => clearElAnim(el), 260);
+        snapBackEl(el);
         return;
       }
 
       clearElAnim(el);
       switchTab(targetTab);
+      updateBottomNavIndicator(getCurrentNavIndex(), false);
       const newEl = document.getElementById("view-" + currentActiveTab.toLowerCase());
       if (newEl) {
-        const startOffset = dx < 0 ? 72 : -72;
-        newEl.style.willChange = "transform, opacity";
+        const startOffset = dx < 0 ? 44 : -44;
         newEl.style.transition = "none";
         newEl.style.transform = `translate3d(${startOffset}px, 0, 0)`;
-        newEl.style.opacity = "0.25";
+        newEl.style.opacity = "1";
         void newEl.offsetWidth;
-        newEl.style.transition = "transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease";
-        requestAnimationFrame(() => {
-          newEl.style.transform = "translate3d(0, 0, 0)";
-          newEl.style.opacity = "1";
-        });
-        cleanupTid = setTimeout(() => clearElAnim(newEl), 280);
+        newEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+        newEl.style.transform = "translate3d(0, 0, 0)";
+        const doneIn = () => {
+          newEl.removeEventListener("transitionend", doneIn);
+          if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
+          clearElAnim(newEl);
+        };
+        newEl.addEventListener("transitionend", doneIn, { once: true });
+        if (cleanupTid) clearTimeout(cleanupTid);
+        cleanupTid = setTimeout(doneIn, 230);
       }
     }
 
-    window.addEventListener("touchend", () => finishSwipe(false), { passive: true });
-    window.addEventListener("touchcancel", () => finishSwipe(true), { passive: true });
-    window.addEventListener("blur", () => finishSwipe(true), { passive: true });
+    const onEnd = () => finishSwipe(false);
+    const onCancel = () => finishSwipe(true);
+    // Capture-phase listeners on app + document + window prevent Android WebView/Canvas swallowed events
+    app.addEventListener("touchend", onEnd, { passive: true, capture: true });
+    app.addEventListener("touchcancel", onCancel, { passive: true, capture: true });
+    app.addEventListener("pointerup", onEnd, { passive: true, capture: true });
+    app.addEventListener("pointercancel", onCancel, { passive: true, capture: true });
+    document.addEventListener("touchend", onEnd, { passive: true, capture: true });
+    document.addEventListener("touchcancel", onCancel, { passive: true, capture: true });
+    document.addEventListener("pointerup", onEnd, { passive: true, capture: true });
+    document.addEventListener("pointercancel", onCancel, { passive: true, capture: true });
+    document.addEventListener("visibilitychange", onCancel, { passive: true });
+    window.addEventListener("blur", onCancel, { passive: true });
+    window.addEventListener("contextmenu", onCancel, { passive: true });
+    window.addEventListener("scroll", () => {
+      if (dragAxis !== "x") resetAllViewsAndNav();
+    }, { passive: true });
+  })();
+
+  (function bindBackButtonHandler() {
+    if (window.__bhBackBound) return;
+    window.__bhBackBound = true;
+    const OVERLAY_IDS = [
+      "bh-inline-dialog",
+      "bh-top-controls-drawer",
+      "bh-market-history-panel",
+      "bh-notif-history-panel",
+      "bh-buah-list-panel",
+      "bh-sources-panel",
+      "bh-paste-panel",
+      "bh-diag-panel"
+    ];
+    let lastBackMs = 0;
+    let toastTid = null;
+
+    function showExitToast() {
+      let t = document.getElementById("bh-exit-toast");
+      if (!t) {
+        t = document.createElement("div");
+        t.id = "bh-exit-toast";
+        t.textContent = "Tekan sekali lagi untuk keluar";
+        t.style.cssText = "position:fixed; left:50%; bottom:84px; transform:translateX(-50%); z-index:1000001; background:#0f172a; color:#f8fafc; border:1px solid rgba(248,113,113,0.45); border-radius:999px; padding:8px 16px; font-size:12px; font-weight:700; box-shadow:0 8px 24px rgba(0,0,0,0.55); pointer-events:none; opacity:0; transition:opacity 0.16s ease;";
+        document.body.appendChild(t);
+      }
+      t.style.opacity = "1";
+      if (toastTid) clearTimeout(toastTid);
+      toastTid = setTimeout(() => {
+        t.style.opacity = "0";
+        toastTid = null;
+      }, 1900);
+    }
+
+    function closeTopOverlayIfOpen() {
+      for (const id of OVERLAY_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const isShown = el.style.display && el.style.display !== "none";
+        if (!isShown) continue;
+        if (id === "bh-inline-dialog") {
+          const cancelBtn = document.getElementById("bh-dlg-cancel");
+          if (cancelBtn && typeof cancelBtn.click === "function") {
+            cancelBtn.click();
+          } else {
+            el.style.display = "none";
+          }
+        } else {
+          el.style.display = "none";
+        }
+        return true;
+      }
+      return false;
+    }
+
+    function handleAppBackAction() {
+      if (typeof window.__bhResetSwipeViews === "function") window.__bhResetSwipeViews();
+      if (closeTopOverlayIfOpen()) {
+        lastBackMs = 0;
+        return true;
+      }
+      if (typeof currentActiveTab === "string" && currentActiveTab !== "DASBOR" && typeof switchTab === "function") {
+        lastBackMs = 0;
+        switchTab("DASBOR");
+        return true;
+      }
+      const now = Date.now();
+      if (now - lastBackMs < 2000) {
+        lastBackMs = 0;
+        return false; // allow exit
+      }
+      lastBackMs = now;
+      showExitToast();
+      return true;
+    }
+
+    // 1. Capacitor Android native back button / edge-swipe gesture (exclusive on APK)
+    let usedNativeBack = false;
+    try {
+      const capApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+      if (capApp && typeof capApp.addListener === "function") {
+        capApp.addListener("backButton", () => {
+          const handled = handleAppBackAction();
+          if (!handled && typeof capApp.exitApp === "function") {
+            capApp.exitApp();
+          }
+        });
+        usedNativeBack = true;
+      }
+    } catch (e) {}
+
+    // 2. Browser & PWA history guard (fallback only when native Capacitor back isn't active)
+    if (!usedNativeBack) {
+      try {
+        if (window.history && typeof window.history.pushState === "function") {
+          if (!window.history.state || !window.history.state.bhAppGuard) {
+            window.history.pushState({ bhAppGuard: 1 }, "", window.location.href);
+          }
+          window.addEventListener("popstate", () => {
+            const handled = handleAppBackAction();
+            if (handled) {
+              try { window.history.pushState({ bhAppGuard: 1 }, "", window.location.href); } catch (e) {}
+            }
+          });
+        }
+      } catch (e) {}
+    }
   })();
 
   function updateDasborView() {
@@ -6345,22 +6696,38 @@
   window.clearEvalLogs = function() { bhConfirm("Hapus riwayat evaluasi?", () => { db.eval_logs = []; saveState(true); renderLogTab(); }); };
   window.clearAlarmLogs = function() { alarmLogs = []; saveState(false); renderLogTab(); };
 
+  let evalModeFilter = "ALL";
+  window.setEvalModeFilter = function(m) {
+    evalModeFilter = m;
+    renderLogTab();
+  };
   window.renderLogTab = function() {
-    const total = db.eval_logs.length;
-    const p8_4dHits = db.eval_logs.filter(x => x.poltar8_4dHit).length;
-    const p8_3dHits = db.eval_logs.filter(x => x.poltar8_3dHit).length;
-    const p8_2dHits = db.eval_logs.filter(x => Boolean(x.poltar8_2dHit)).length;
-    const cbHits = db.eval_logs.filter(x => x.cbHit).length;
-    const mkHits = db.eval_logs.filter(x => x.mkHit).length;
-    const nagaHits = db.eval_logs.filter(x => x.nagaHit).length;
-    const bbfsHits = db.eval_logs.filter(x => Boolean(x.bbfs4dHit)).length;
+    const allLogs = Array.isArray(db.eval_logs) ? db.eval_logs : [];
+    const logs = (evalModeFilter === "ALL")
+      ? allLogs
+      : allLogs.filter(x => (Number(x.poltarDigitCount) || 8) === Number(evalModeFilter));
+    const total = logs.length;
+    const p8_4dHits = logs.filter(x => x.poltar8_4dHit).length;
+    const p8_3dHits = logs.filter(x => x.poltar8_3dHit).length;
+    const p8_2dHits = logs.filter(x => Boolean(x.poltar8_2dHit)).length;
+    const cbHits = logs.filter(x => x.cbHit).length;
+    const mkHits = logs.filter(x => x.mkHit).length;
+    const nagaHits = logs.filter(x => x.nagaHit).length;
+    const bbfsHits = logs.filter(x => Boolean(x.bbfs4dHit)).length;
     const pct = v => total > 0 ? ((v / total) * 100).toFixed(1) : "0.0";
+    const filterPills = ["ALL", "8", "6", "5", "4"].map(m => {
+      const cnt = m === "ALL" ? allLogs.length : allLogs.filter(x => (Number(x.poltarDigitCount) || 8) === Number(m)).length;
+      const isAct = String(evalModeFilter) === m;
+      const lbl = m === "ALL" ? `Semua (${cnt})` : `${m}D (${cnt})`;
+      return `<button onclick="setEvalModeFilter('${m}')" style="padding:3px 7px; border-radius:999px; font-size:9.5px; font-weight:800; cursor:pointer; border:1px solid ${isAct ? "#fbbf24" : "rgba(148,163,184,0.28)"}; background:${isAct ? "#fbbf24" : "rgba(15,23,42,0.8)"}; color:${isAct ? "#0f172a" : "#cbd5e1"};">${lbl}</button>`;
+    }).join("");
 
     document.getElementById("eval-stats-panel").innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
         <span style="font-size:11px; font-weight:900; color:#fbbf24;">📈 PERFORMA POLTAR & ALIEN</span>
         <span style="font-size:10px; color:#94a3b8; font-weight:700;">${total} Evaluasi</span>
       </div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:7px;">${filterPills}</div>
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; text-align:center; font-size:10px; margin-bottom:5px;">
         <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(251,191,36,0.45);"><div style="color:#94a3b8;">Poltar 4D</div><b style="color:#fbbf24;">${p8_4dHits}/${total} (${pct(p8_4dHits)}%)</b></div>
         <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(56,189,248,0.45);"><div style="color:#94a3b8;">Poltar 3D</div><b style="color:#38bdf8;">${p8_3dHits}/${total} (${pct(p8_3dHits)}%)</b></div>
@@ -6376,7 +6743,7 @@
         if (!total) return "";
         const dayNames = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
         const dayStat = {}, slotStat = { "Dini Hari (00-05)": {h:0,t:0}, "Pagi (06-11)": {h:0,t:0}, "Siang (12-17)": {h:0,t:0}, "Malam (18-23)": {h:0,t:0} };
-        db.eval_logs.forEach(ev => {
+        logs.forEach(ev => {
           const isHit = Boolean(ev.poltar8_2dHit || ev.bbfs4dHit || ev.cbHit);
           const dm = String(ev.tanggal || "").match(/^(\d{2})-(\d{2})-(\d{4})$/);
           if (dm) {
@@ -6405,7 +6772,7 @@
     const badge = (label, ok, detail) => `<span style="display:inline-block; padding:2px 6px; border-radius:5px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.9)" : "rgba(51,65,85,0.75)"}; color:${ok ? "#34d399" : "#94a3b8"};">${ok ? "✓" : "✕"} ${label}: ${detail}</span>`;
     const slotCell = (label, ok, digit) => `<div style="text-align:center; padding:3px 4px; border-radius:6px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.85)" : "rgba(51,65,85,0.65)"}; color:${ok ? "#34d399" : "#94a3b8"}; border:1px solid ${ok ? "rgba(52,211,153,0.35)" : "rgba(148,163,184,0.12)"};">${ok ? "✓" : "✕"} ${label} <b>${digit}</b></div>`;
 
-    document.getElementById("eval-log-list").innerHTML = total ? db.eval_logs.map(ev => {
+    document.getElementById("eval-log-list").innerHTML = total ? logs.map(ev => {
       const topBadge = ev.poltar8_4dHit ? "👑 4D HIT" : (ev.poltar8_3dHit ? "🔥 3D HIT" : (ev.poltar8_2dHit ? "🪙 2D HIT" : "🎻 MISS"));
       const pd = ev.poltarDigitCount || 8;
       return `
@@ -6489,14 +6856,23 @@
   }
 
   let lastClockSec = -1;
+  let lastHeavyUiSec = -999;
   function updateClockLoop() {
+    if (document.hidden) return;
     const { tgl, hari, pkl, w } = getTglHariPkl();
     const curSec = w.getHours() * 3600 + w.getMinutes() * 60 + w.getSeconds();
     if (curSec === lastClockSec) return;
     lastClockSec = curSec;
 
     const clockEl = document.getElementById("bh-clock");
-    if (clockEl) clockEl.textContent = `📅 ${hari}, ${tgl} • 🕒 ${pkl} WIB`;
+    const clockTxt = `📅 ${hari}, ${tgl} • 🕒 ${pkl} WIB`;
+    if (clockEl && clockEl.textContent !== clockTxt) clockEl.textContent = clockTxt;
+
+    if (w.getSeconds() === 0 || w.getSeconds() === 30) checkScheduleAlarms();
+
+    const shouldUpdateHeavy = lastHeavyUiSec < 0 || curSec < lastHeavyUiSec || (curSec - lastHeavyUiSec) >= 2;
+    if (!shouldUpdateHeavy) return;
+    lastHeavyUiSec = curSec;
 
     const viewJadwal = document.getElementById("view-jadwal");
     if (viewJadwal && viewJadwal.style.display !== "none") {
@@ -6506,27 +6882,27 @@
         if (!info) return;
         const cd = computeMarketCountdown(mktName, info, w);
         if (!cd) return;
+        let nextTxt = "", nextBg = "", nextCol = "";
         if (cd.libur) {
-          el.textContent = "LIBUR";
+          nextTxt = "LIBUR";
         } else if (cd.alreadyResulted) {
-          el.style.background = "#1e3a8a";
-          el.style.color = "#93c5fd";
-          el.textContent = `✅ RESULT: ${cd.info.last_result || "KELUAR"}`;
+          nextBg = "#1e3a8a"; nextCol = "#93c5fd";
+          nextTxt = `✅ RESULT: ${cd.info.last_result || "KELUAR"}`;
         } else if (cd.isOpen) {
-          el.style.background = "#065f46";
-          el.style.color = "#34d399";
-          el.textContent = `🟢 BUKA • Tutup ${formatSecHMS(cd.diffCloseSec)}`;
+          nextBg = "#065f46"; nextCol = "#34d399";
+          nextTxt = `🟢 BUKA • Tutup ${formatSecHMS(cd.diffCloseSec)}`;
         } else {
-          el.style.background = "#78350f";
-          el.style.color = "#fde047";
-          el.textContent = `🔒 TUTUP • Result ${formatSecHMS(cd.diffResSec)}`;
+          nextBg = "#78350f"; nextCol = "#fde047";
+          nextTxt = `🔒 TUTUP • Result ${formatSecHMS(cd.diffResSec)}`;
         }
+        if (nextBg && el.style.background !== nextBg) el.style.background = nextBg;
+        if (nextCol && el.style.color !== nextCol) el.style.color = nextCol;
+        if (el.textContent !== nextTxt) el.textContent = nextTxt;
       });
     }
 
     updateQuickClosingBar(w);
     if (currentActiveTab === "DASBOR" && typeof updateDasborView === "function") updateDasborView();
-    if (w.getSeconds() === 0 || w.getSeconds() === 30) checkScheduleAlarms();
   }
 
   let deferredPwaPrompt = null;
@@ -6571,7 +6947,7 @@
     if (savedUiState.activePerspective && ["DEFAULT", "ELIMINASI", "STRUKTUR", "TIMEWAVE", "ENSEMBLE", "DUALFILTER"].includes(savedUiState.activePerspective)) {
       activePerspective = savedUiState.activePerspective;
     }
-    if ([8, 6, 4].includes(Number(savedUiState.poltarDigitCount))) {
+    if ([8, 6, 5, 4].includes(Number(savedUiState.poltarDigitCount))) {
       poltarDigitCount = Number(savedUiState.poltarDigitCount);
     }
     applyEngineLockOnBoot();
@@ -6691,7 +7067,7 @@
   });
 
   updateClockLoop();
-  setInterval(updateClockLoop, 250);
+  setInterval(updateClockLoop, 1000);
   if (pollIntervalMs > 0) setTimeout(runOneLiveCycle, 300);
   setTimeout(() => syncFromAppsScriptCloud(true), 1200);
   setInterval(() => syncFromAppsScriptCloud(false), 60000);
