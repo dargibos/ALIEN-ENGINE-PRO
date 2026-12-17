@@ -4903,7 +4903,6 @@
   function getCloudSyncUrl() {
     try {
       const saved = localStorage.getItem(CLOUD_URL_KEY);
-      if (saved === "") return "";
       if (saved && /^https?:\/\//i.test(saved.trim())) return saved.trim();
     } catch (e) {}
     return DEFAULT_CLOUD_URL;
@@ -4927,12 +4926,13 @@
   };
 
   window.clearCloudSyncUrl = function() {
-    try { localStorage.setItem(CLOUD_URL_KEY, ""); } catch (e) {}
+    try { localStorage.removeItem(CLOUD_URL_KEY); } catch (e) {}
     const inp = document.getElementById("bh-cloud-url-input");
     if (inp) inp.value = "";
-    setCloudStatusText("⏸️ Sinkronisasi Cloud dinonaktifkan (link dikosongkan).", true);
+    setCloudStatusText("🔄 Kembali ke Cloud bawaan. Menarik data...", false);
     syncAllSourceViews(true);
-    bhNotify("Link Cloud dikosongkan.");
+    syncFromAppsScriptCloud(true, true);
+    bhNotify("Link Cloud direset ke bawaan.");
   };
 
   window.syncFromAppsScriptCloud = async function(forceNow = false, showStatus = false) {
