@@ -501,6 +501,129 @@
     color: #18181B !important;
     border-color: #1D4ED8 !important;
   }
+
+  /* === ALABASTER LIGHT CONTRAST FIX (prevent dark text on dark surfaces) === */
+  /* 1. History Result evaluation cards: crisp white card surface in Light theme */
+  #bh-alien-app[data-theme="alabaster_light"] #eval-log-list > div {
+    background: #FFFFFF !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08) !important;
+    border-top-color: rgba(15, 23, 42, 0.14) !important;
+    border-right-color: rgba(15, 23, 42, 0.14) !important;
+    border-bottom-color: rgba(15, 23, 42, 0.14) !important;
+    color: #0F172A !important;
+  }
+  /* Keep bright white text on dark/colored badges, buttons, and slot pills everywhere */
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#1e293b"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#065f46"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#0c4a6e"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#1e3a8a"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#0284c7"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#059669"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#7c3aed"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#6d28d9"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#334155"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#475569"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:linear-gradient"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background: linear-gradient"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(15,23,42"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(30,41,59"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(6,95,70"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(12,74,110"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(88,28,135"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(120,53,15"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(153,27,27"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(15, 23, 42"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(30, 41, 59"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background: rgba(15, 23, 42"],
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background: rgba(30, 41, 59"] {
+    color: #F8FAFC !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#0f172a"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#1e293b"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#065f46"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#0c4a6e"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#1e3a8a"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#059669"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:#0284c7"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:linear-gradient"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(15,23,42"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(30,41,59"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(6,95,70"] *,
+  #bh-alien-app[data-theme="alabaster_light"] button[style*="background:rgba(120,53,15"] * {
+    color: #F8FAFC !important;
+  }
+  /* Dark div/span pills, Auto-Skill banner, Riwayat strip, slot cells, Poltar digit boxes */
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#1e293b"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#065f46"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#0c4a6e"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#1e3a8a"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#334155"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#475569"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(15,23,42"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(30,41,59"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(6,95,70"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(12,74,110"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(30,27,75"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(49,46,129"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(88,28,135"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(120,53,15"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(51,65,85"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(135deg,rgba(49,46,129"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(135deg, rgba(49,46,129"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(135deg,#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(135deg, #0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(135deg,#1e1b4b"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(135deg, #1e1b4b"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(145deg,#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(145deg, #0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:linear-gradient(180deg,#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:#1e293b"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:#065f46"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:#0c4a6e"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:#1e3a8a"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:#334155"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:rgba(15,23,42"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:rgba(30,41,59"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:rgba(6,95,70"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:rgba(14,116,144"],
+  #bh-alien-app[data-theme="alabaster_light"] span[style*="background:rgba(51,65,85"] {
+    color: #F8FAFC !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#0f172a"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#1e293b"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#065f46"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:#334155"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(15,23,42"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(30,41,59"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(6,95,70"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(30,27,75"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(49,46,129"] b,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(15,23,42"] span,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(30,41,59"] span,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(6,95,70"] span,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(30,27,75"] span,
+  #bh-alien-app[data-theme="alabaster_light"] div[style*="background:rgba(49,46,129"] span {
+    color: #F8FAFC !important;
+  }
+  /* Poltar digit pills inside slot cards (override light-card text rule) */
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d div[style*="background:#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d span[style*="background:#0f172a"],
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d span[style*="background:linear-gradient"],
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d div[style*="background:linear-gradient"] {
+    color: #FFFFFF !important;
+  }
+  /* Restore crisp light-surface inner stats boxes in Performa Poltar & Alien */
+  #bh-alien-app[data-theme="alabaster_light"] #eval-stats-panel > div > div {
+    background: #F8FAFC !important;
+    color: #0F172A !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #eval-stats-panel > div > div b {
+    color: #0F172A !important;
+  }
+
   .bh-theme-btn {
     padding: 6px 7px;
     border-radius: 8px;
@@ -1806,7 +1929,7 @@
       const sinceResSec = (nowSec - resSec + 86400) % 86400;
       if (!hasToday) {
         const isPreCloseOpen = (diffCloseSec <= diffResSec) && (sinceResSec > 14400);
-        const isWaitingResult = (diffCloseSec > diffResSec) && (diffResSec > 300);
+        const isWaitingResult = (diffCloseSec > diffResSec) && (diffResSec > 60);
         if (isPreCloseOpen || isWaitingResult) return false;
       }
       return true;
@@ -4886,7 +5009,6 @@
         const prev = db.markets[candUp] ? db.markets[candUp].last_result : "";
         const rKey = `${candUp}|${tglNow}|${hasil}`;
         if (prev !== hasil && !existingKeys.has(rKey)) {
-          if (!bypassGate && db.markets[candUp] && !validasiTanggalDanJadwalJS(db.markets[candUp], lookSlice + " " + clean.slice(Math.max(0, si * 10), Math.min(clean.length, si * 10 + 180)), "", w)) { blocked++; continue; }
           entries.push({ id: `${candUp}_${tglNow}_${pkl}_${hasil}`, tanggal: tglNow, hari: hariNow, pukul: pkl, pasaran: candUp, result: hasil, jam_jadwal: jRes, jam_tutup: jTutup, jadwal: jadwalFound, sumber: sourceLabel });
           existingKeys.add(rKey);
         }
@@ -5350,11 +5472,6 @@
       const rTrim = String(x.result || "").trim();
       return `${pUp}|${tNorm}|${rTrim}`;
     }));
-    const existingMarketDates = new Set((db.rekap_harian || []).map(x => {
-      const pUp = String(x.pasaran || "").trim().toUpperCase();
-      const tNorm = normalizeDateIsoJS(x.tanggal || "") || String(x.tanggal || "").trim();
-      return `${pUp}|${tNorm}`;
-    }));
     let histChanged = false;
     const { iso: todayIso } = getTglHariPkl(), nowTs = Date.now();
 
@@ -5375,14 +5492,9 @@
       normalizeMarketData(mObj);
       const targetTglKey = entIso || String(ent.tanggal || "").trim();
       const rKey = `${nama}|${targetTglKey}|${entRes}`;
-      const dKey = `${nama}|${targetTglKey}`;
       const alreadyInPaito = (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && pr.res === entRes);
-      const alreadyHasDateResult = !isManualSource && (
-        existingMarketDates.has(dKey) ||
-        (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && /^\d{4}$/.test(String(pr.res || "").trim()))
-      );
-      if (mObj.last_result !== entRes && !existingKeys.has(rKey) && !alreadyInPaito && !alreadyHasDateResult && !evaluatedInBatch.has(dKey)) {
-        evaluatedInBatch.add(dKey);
+      if (mObj.last_result !== entRes && !existingKeys.has(rKey) && !alreadyInPaito && !evaluatedInBatch.has(rKey)) {
+        evaluatedInBatch.add(rKey);
         if (!db.saved_preds[nama] && mObj.riwayat.length > 0) {
           persistPredictionSnapshot(computeAlienPrediction(nama), false, true);
         }
@@ -5427,14 +5539,8 @@
       const targetIso = entIso2 || normalizeDateIsoJS(ent.tanggal) || todayIso;
       const targetTglKey = entIso2 || String(ent.tanggal || "").trim() || targetIso;
       const rKey = `${nama}|${targetTglKey}|${entRes}`;
-      const dKey = `${nama}|${targetTglKey}`;
       const alreadyInPaito = (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && pr.res === entRes);
-      const alreadyHasDateResult = !isManualSource && (
-        existingMarketDates.has(dKey) ||
-        (mObj.paito_hist || []).some(pr => pr.tgl === targetTglKey && /^\d{4}$/.test(String(pr.res || "").trim()))
-      );
-      if (mObj.last_result !== entRes && !existingKeys.has(rKey) && !alreadyInPaito && !alreadyHasDateResult) {
-        if (!isManualSource) existingMarketDates.add(dKey);
+      if (mObj.last_result !== entRes && !existingKeys.has(rKey) && !alreadyInPaito) {
         mObj.last_update_tgl = ent.tanggal;
         mObj.last_update_pkl = ent.pukul;
         mObj.paito_hist = (mObj.paito_hist || []).filter(pr => !(pr.tgl === targetIso && pr.res !== ent.result));
@@ -5532,8 +5638,8 @@
         if (typeof window.__bhLiveCycleCount !== "number") window.__bhLiveCycleCount = 0;
         window.__bhLiveCycleCount++;
         const urls = getActiveSourceUrls();
-        // Aman merotasi URL utama & cadangan tiap 2 siklus agar result tercepat langsung masuk (anti-double tetap dikunci 1 pasaran = 1 result/tanggal)
-        const orderedUrls = (urls.length > 1 && window.__bhLiveCycleCount % 2 === 0)
+        // Setiap 3 siklus, geser urutan pengecekan agar URL cadangan (wap.html / lastnumber) juga ikut terpantau jika lebih cepat update
+        const orderedUrls = (urls.length > 1 && window.__bhLiveCycleCount % 3 === 0)
           ? [urls[1], urls[0], ...urls.slice(2)]
           : urls;
         for (const u of orderedUrls) {
@@ -6148,7 +6254,11 @@
     const SWIPE_TABS = ["DASBOR", "ALIEN", "LOG"];
     let sx = 0, sy = 0, st = 0, lastDx = 0;
     let ignoreSwipe = false, dragAxis = null; // null | "x" | "y"
-    let activeEl = null, cleanupTid = null, watchdogTid = null, activeTouchId = null;
+    let activeEl = null, targetEl = null, targetTabName = null, targetSide = 0;
+    let cleanupTid = null, activeTouchId = null;
+    let preparedTabs = new Set();
+    let swipeW = 360;
+    let isCommitting = false;
 
     function isHorizontallyScrollable(el) {
       let cur = el;
@@ -6172,21 +6282,53 @@
       el.style.transform = "";
       el.style.opacity = "";
       el.style.willChange = "";
+      el.style.position = "";
+      el.style.top = "";
+      el.style.left = "";
+      el.style.right = "";
+      el.style.width = "";
+      el.style.zIndex = "";
+      el.style.pointerEvents = "";
+      el.style.boxSizing = "";
     }
 
-    function clearWatchdog() {
-      if (watchdogTid) { clearTimeout(watchdogTid); watchdogTid = null; }
+    function hideTargetEl(el) {
+      if (!el) return;
+      clearElAnim(el);
+      if (el.id !== "view-" + currentActiveTab.toLowerCase()) {
+        el.style.display = "none";
+      }
+    }
+
+    function clearWatchdog() {}
+
+    function ensureTabRenderedOnce(tabName) {
+      if (!tabName || preparedTabs.has(tabName)) return;
+      preparedTabs.add(tabName);
+      if (tabName === "DASBOR" && typeof updateDasborView === "function") updateDasborView();
+      else if (tabName === "ALIEN" && typeof renderAlienView === "function") renderAlienView();
+      else if (tabName === "LOG" && typeof renderLogTab === "function") renderLogTab();
     }
 
     function resetAllViewsAndNav() {
+      if (isCommitting) return;
       if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
       clearWatchdog();
       dragAxis = null;
       ignoreSwipe = false;
-      activeEl = null;
       activeTouchId = null;
       lastDx = 0;
-      SWIPE_TABS.forEach(t => clearElAnim(document.getElementById("view-" + t.toLowerCase())));
+      preparedTabs.clear();
+      SWIPE_TABS.forEach(t => {
+        const v = document.getElementById("view-" + t.toLowerCase());
+        if (!v) return;
+        clearElAnim(v);
+        v.style.display = (t === currentActiveTab) ? "block" : "none";
+      });
+      activeEl = null;
+      targetEl = null;
+      targetTabName = null;
+      targetSide = 0;
       updateBottomNavIndicator(getCurrentNavIndex(), false);
     }
     window.__bhResetSwipeViews = resetAllViewsAndNav;
@@ -6199,28 +6341,104 @@
       return null;
     }
 
-    function armWatchdog() {
-      clearWatchdog();
-      // Last-resort safeguard if Android WebView/Canvas swallows touchend/touchcancel
-      watchdogTid = setTimeout(() => {
-        if (dragAxis === "x" && activeEl) finishSwipe(true);
-      }, 950);
+    function armWatchdog() {}
+
+    function mountNeighbor(nextTab, side) {
+      if (targetTabName === nextTab && targetSide === side && targetEl) return;
+      if (targetEl) hideTargetEl(targetEl);
+      targetTabName = nextTab;
+      targetSide = side;
+      if (!nextTab) {
+        targetEl = null;
+        return;
+      }
+      const el = document.getElementById("view-" + nextTab.toLowerCase());
+      if (!el || el === activeEl) {
+        targetEl = null;
+        return;
+      }
+      ensureTabRenderedOnce(nextTab);
+      const topOff = activeEl ? activeEl.offsetTop : 0;
+      const leftOff = activeEl ? activeEl.offsetLeft : 0;
+      const exactW = activeEl ? activeEl.offsetWidth : swipeW;
+      const curScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const targetSavedY = (typeof _tabScrollY === "object" && _tabScrollY && _tabScrollY[nextTab]) ? _tabScrollY[nextTab] : 0;
+      const parent = activeEl ? activeEl.parentElement : app;
+      if (parent && window.getComputedStyle(parent).position === "static") {
+        parent.style.position = "relative";
+      }
+      el.style.display = "block";
+      el.style.position = "absolute";
+      el.style.boxSizing = "border-box";
+      el.style.top = `${topOff + (curScrollY - targetSavedY)}px`;
+      el.style.left = `${leftOff}px`;
+      el.style.width = `${exactW}px`;
+      el.style.zIndex = "3";
+      el.style.pointerEvents = "none";
+      el.style.willChange = "transform";
+      el.style.transition = "none";
+      el.style.opacity = "1";
+      el.style.transform = `translate3d(${side * swipeW}px, 0, 0)`;
+      targetEl = el;
     }
 
-    function snapBackEl(el) {
-      if (!el) return;
-      el.style.transition = "transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)";
-      el.style.transform = "translate3d(0, 0, 0)";
-      el.style.opacity = "1";
+    function animateCancel(aEl, tEl, side) {
+      const ease = "transform 0.24s cubic-bezier(0.16, 1, 0.3, 1)";
+      if (aEl) {
+        aEl.style.willChange = "transform";
+        aEl.style.transition = ease;
+        aEl.style.transform = "translate3d(0, 0, 0)";
+      }
+      if (tEl) {
+        tEl.style.willChange = "transform";
+        tEl.style.transition = ease;
+        tEl.style.transform = `translate3d(${side * swipeW}px, 0, 0)`;
+      }
       updateBottomNavIndicator(getCurrentNavIndex(), false);
+      let settled = false;
       const done = () => {
-        el.removeEventListener("transitionend", done);
+        if (settled) return;
+        settled = true;
         if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
-        clearElAnim(el);
+        clearElAnim(aEl);
+        hideTargetEl(tEl);
       };
-      el.addEventListener("transitionend", done, { once: true });
+      if (aEl) aEl.addEventListener("transitionend", done, { once: true });
       if (cleanupTid) clearTimeout(cleanupTid);
-      cleanupTid = setTimeout(done, 210);
+      cleanupTid = setTimeout(done, 280);
+    }
+
+    function animateCommit(aEl, tEl, nextTab, side) {
+      const ease = "transform 0.26s cubic-bezier(0.16, 1, 0.3, 1)";
+      const nextIdx = SWIPE_TABS.indexOf(nextTab);
+      if (nextIdx !== -1) updateBottomNavIndicator(nextIdx, false);
+      if (aEl) {
+        aEl.style.willChange = "transform";
+        aEl.style.transition = ease;
+        aEl.style.transform = `translate3d(${-side * swipeW}px, 0, 0)`;
+      }
+      if (tEl) {
+        tEl.style.willChange = "transform";
+        tEl.style.transition = ease;
+        tEl.style.transform = "translate3d(0, 0, 0)";
+      }
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
+        isCommitting = true;
+        clearElAnim(aEl);
+        clearElAnim(tEl);
+        if (aEl) aEl.style.display = "none";
+        if (tEl) tEl.style.display = "block";
+        isCommitting = false;
+        switchTab(nextTab);
+      };
+      if (tEl) tEl.addEventListener("transitionend", done, { once: true });
+      else if (aEl) aEl.addEventListener("transitionend", done, { once: true });
+      if (cleanupTid) clearTimeout(cleanupTid);
+      cleanupTid = setTimeout(done, 300);
     }
 
     app.addEventListener("touchstart", (e) => {
@@ -6236,6 +6454,7 @@
       lastDx = 0;
       st = Date.now();
       dragAxis = null;
+      swipeW = Math.max(280, app.clientWidth || window.innerWidth || 360);
       ignoreSwipe = isHorizontallyScrollable(e.target);
       activeEl = document.getElementById("view-" + currentActiveTab.toLowerCase());
     }, { passive: true, capture: true });
@@ -6253,10 +6472,9 @@
       const absDx = Math.abs(dx);
       const absDy = Math.abs(dy);
 
-      // Axis-lock: once decided, stays locked until finger lifts
       if (dragAxis === null) {
-        if (absDx < 14 && absDy < 14) return;
-        if (absDx > absDy * 1.35) {
+        if (absDx < 10 && absDy < 10) return;
+        if (absDx > absDy * 1.2) {
           dragAxis = "x";
         } else {
           dragAxis = "y";
@@ -6266,87 +6484,108 @@
       }
       if (dragAxis !== "x") return;
 
-      // Freeze vertical scrolling completely while sliding horizontally
       if (e.cancelable) e.preventDefault();
       lastDx = dx;
       armWatchdog();
 
-      const hasTarget = !!getTargetTab(dx);
-      const damp = hasTarget ? 0.48 : 0.14;
-      const maxShift = hasTarget ? 96 : 26;
-      const shift = Math.max(-maxShift, Math.min(maxShift, Math.round(dx * damp)));
-
-      activeEl.style.transition = "none";
-      activeEl.style.transform = `translate3d(${shift}px, 0, 0)`;
-      activeEl.style.opacity = "1";
-
-      const baseIdx = getCurrentNavIndex();
-      const dragSpan = Math.max(220, (app.clientWidth || 360) * 0.72);
-      const frac = Math.max(-1, Math.min(1, -dx / dragSpan));
-      const clampedIdx = Math.max(0, Math.min(SWIPE_TABS.length - 1, baseIdx + (hasTarget ? frac : frac * 0.15)));
-      updateBottomNavIndicator(clampedIdx, true);
+      const nextTab = getTargetTab(dx);
+      const side = dx < 0 ? 1 : -1;
+      if (nextTab) {
+        mountNeighbor(nextTab, side);
+        const shift = Math.max(-swipeW, Math.min(swipeW, Math.round(dx)));
+        activeEl.style.willChange = "transform";
+        activeEl.style.transition = "none";
+        activeEl.style.opacity = "1";
+        activeEl.style.transform = `translate3d(${shift}px, 0, 0)`;
+        if (targetEl) {
+          targetEl.style.transform = `translate3d(${shift + side * swipeW}px, 0, 0)`;
+        }
+        const baseIdx = getCurrentNavIndex();
+        const frac = Math.max(-1, Math.min(1, -dx / swipeW));
+        const clampedIdx = Math.max(0, Math.min(SWIPE_TABS.length - 1, baseIdx + frac));
+        updateBottomNavIndicator(clampedIdx, true);
+      } else {
+        if (targetEl) { hideTargetEl(targetEl); targetEl = null; targetTabName = null; targetSide = 0; }
+        const shift = Math.max(-42, Math.min(42, Math.round(dx * 0.22)));
+        activeEl.style.willChange = "transform";
+        activeEl.style.transition = "none";
+        activeEl.style.transform = `translate3d(${shift}px, 0, 0)`;
+        const baseIdx = getCurrentNavIndex();
+        const frac = Math.max(-0.18, Math.min(0.18, (-dx / swipeW) * 0.22));
+        updateBottomNavIndicator(Math.max(0, Math.min(SWIPE_TABS.length - 1, baseIdx + frac)), true);
+      }
     }, { passive: false, capture: true });
 
     function finishSwipe(forceReset) {
       clearWatchdog();
       const wasHorizontal = (dragAxis === "x");
-      const el = activeEl;
+      const aEl = activeEl;
+      const tEl = targetEl;
+      const nextTab = targetTabName;
+      const side = targetSide || (lastDx < 0 ? 1 : -1);
       const dx = forceReset ? 0 : lastDx;
       dragAxis = null;
       ignoreSwipe = false;
       activeEl = null;
+      targetEl = null;
+      targetTabName = null;
+      targetSide = 0;
       activeTouchId = null;
       lastDx = 0;
+      preparedTabs.clear();
 
-      if (!wasHorizontal || !el) {
+      if (!wasHorizontal || !aEl) {
         if (forceReset) resetAllViewsAndNav();
         return;
       }
-      const dt = Date.now() - st;
-      const targetTab = getTargetTab(dx);
-      const shouldSwitch = !forceReset && !!targetTab && (Math.abs(dx) >= 60 || (dt < 260 && Math.abs(dx) >= 38));
+      const dt = Math.max(1, Date.now() - st);
+      const velocity = Math.abs(dx) / dt;
+      const shouldSwitch = !forceReset && !!nextTab && !!tEl && (Math.abs(dx) >= swipeW * 0.26 || (velocity >= 0.30 && Math.abs(dx) >= 32));
 
       if (!shouldSwitch) {
-        snapBackEl(el);
+        animateCancel(aEl, tEl, side);
         return;
       }
-
-      clearElAnim(el);
-      switchTab(targetTab);
-      updateBottomNavIndicator(getCurrentNavIndex(), false);
-      const newEl = document.getElementById("view-" + currentActiveTab.toLowerCase());
-      if (newEl) {
-        const startOffset = dx < 0 ? 44 : -44;
-        newEl.style.transition = "none";
-        newEl.style.transform = `translate3d(${startOffset}px, 0, 0)`;
-        newEl.style.opacity = "1";
-        void newEl.offsetWidth;
-        newEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
-        newEl.style.transform = "translate3d(0, 0, 0)";
-        const doneIn = () => {
-          newEl.removeEventListener("transitionend", doneIn);
-          if (cleanupTid) { clearTimeout(cleanupTid); cleanupTid = null; }
-          clearElAnim(newEl);
-        };
-        newEl.addEventListener("transitionend", doneIn, { once: true });
-        if (cleanupTid) clearTimeout(cleanupTid);
-        cleanupTid = setTimeout(doneIn, 230);
-      }
+      animateCommit(aEl, tEl, nextTab, side);
     }
 
+    let finishGuardTid = null;
+    const onTouchEndSafe = (e) => {
+      if (e && e.touches && e.touches.length > 0 && activeTouchId !== null) {
+        const stillDown = Array.from(e.touches).some(t => t.identifier === activeTouchId);
+        if (stillDown) return;
+      }
+      finishSwipe(false);
+    };
     const onEnd = () => finishSwipe(false);
     const onCancel = () => finishSwipe(true);
-    // Capture-phase listeners on app + document + window prevent Android WebView/Canvas swallowed events
-    app.addEventListener("touchend", onEnd, { passive: true, capture: true });
+    app.addEventListener("touchend", onTouchEndSafe, { passive: true, capture: true });
     app.addEventListener("touchcancel", onCancel, { passive: true, capture: true });
     app.addEventListener("pointerup", onEnd, { passive: true, capture: true });
     app.addEventListener("pointercancel", onCancel, { passive: true, capture: true });
-    document.addEventListener("touchend", onEnd, { passive: true, capture: true });
+    app.addEventListener("lostpointercapture", onEnd, { passive: true, capture: true });
+    document.addEventListener("touchend", onTouchEndSafe, { passive: true, capture: true });
     document.addEventListener("touchcancel", onCancel, { passive: true, capture: true });
     document.addEventListener("pointerup", onEnd, { passive: true, capture: true });
     document.addEventListener("pointercancel", onCancel, { passive: true, capture: true });
+    document.addEventListener("lostpointercapture", onEnd, { passive: true, capture: true });
+    document.addEventListener("mouseup", onEnd, { passive: true, capture: true });
+    document.addEventListener("pointerleave", (e) => {
+      if (e.target === document.documentElement || e.target === document.body) onEnd();
+    }, { passive: true, capture: true });
+    window.addEventListener("touchend", onTouchEndSafe, { passive: true, capture: true });
+    window.addEventListener("touchcancel", onCancel, { passive: true, capture: true });
+    window.addEventListener("pointerup", onEnd, { passive: true, capture: true });
+    window.addEventListener("pointercancel", onCancel, { passive: true, capture: true });
+    window.addEventListener("mouseup", onEnd, { passive: true, capture: true });
+    window.addEventListener("pointermove", (e) => {
+      if (dragAxis === "x" && activeEl && e.pointerType === "touch" && e.buttons === 0 && e.pressure === 0) {
+        finishSwipe(false);
+      }
+    }, { passive: true, capture: true });
     document.addEventListener("visibilitychange", onCancel, { passive: true });
     window.addEventListener("blur", onCancel, { passive: true });
+    window.addEventListener("pagehide", onCancel, { passive: true });
     window.addEventListener("contextmenu", onCancel, { passive: true });
     window.addEventListener("scroll", () => {
       if (dragAxis !== "x") resetAllViewsAndNav();
@@ -6696,17 +6935,20 @@
   window.clearEvalLogs = function() { bhConfirm("Hapus riwayat evaluasi?", () => { db.eval_logs = []; saveState(true); renderLogTab(); }); };
   window.clearAlarmLogs = function() { alarmLogs = []; saveState(false); renderLogTab(); };
 
-  let evalModeFilter = "ALL";
-  window.setEvalModeFilter = function(m) {
-    evalModeFilter = m;
-    renderLogTab();
+  let __evalLogLimit = 40;
+  let __lastLogRenderSig = "";
+  window.loadMoreEvalLogs = function() {
+    __evalLogLimit += 40;
+    __lastLogRenderSig = "";
+    renderLogTab(true);
   };
-  window.renderLogTab = function() {
-    const allLogs = Array.isArray(db.eval_logs) ? db.eval_logs : [];
-    const logs = (evalModeFilter === "ALL")
-      ? allLogs
-      : allLogs.filter(x => (Number(x.poltarDigitCount) || 8) === Number(evalModeFilter));
+  window.renderLogTab = function(forceRebuild = false) {
+    const logs = Array.isArray(db.eval_logs) ? db.eval_logs : [];
     const total = logs.length;
+    const head = total ? logs[0] : null;
+    const sig = `${total}|${__evalLogLimit}|${head ? `${head.pasaran}_${head.hasil}_${head.tanggal}_${head.pukul}` : ""}`;
+    if (!forceRebuild && sig === __lastLogRenderSig && document.getElementById("eval-log-list")?.children?.length) return;
+    __lastLogRenderSig = sig;
     const p8_4dHits = logs.filter(x => x.poltar8_4dHit).length;
     const p8_3dHits = logs.filter(x => x.poltar8_3dHit).length;
     const p8_2dHits = logs.filter(x => Boolean(x.poltar8_2dHit)).length;
@@ -6715,19 +6957,12 @@
     const nagaHits = logs.filter(x => x.nagaHit).length;
     const bbfsHits = logs.filter(x => Boolean(x.bbfs4dHit)).length;
     const pct = v => total > 0 ? ((v / total) * 100).toFixed(1) : "0.0";
-    const filterPills = ["ALL", "8", "6", "5", "4"].map(m => {
-      const cnt = m === "ALL" ? allLogs.length : allLogs.filter(x => (Number(x.poltarDigitCount) || 8) === Number(m)).length;
-      const isAct = String(evalModeFilter) === m;
-      const lbl = m === "ALL" ? `Semua (${cnt})` : `${m}D (${cnt})`;
-      return `<button onclick="setEvalModeFilter('${m}')" style="padding:3px 7px; border-radius:999px; font-size:9.5px; font-weight:800; cursor:pointer; border:1px solid ${isAct ? "#fbbf24" : "rgba(148,163,184,0.28)"}; background:${isAct ? "#fbbf24" : "rgba(15,23,42,0.8)"}; color:${isAct ? "#0f172a" : "#cbd5e1"};">${lbl}</button>`;
-    }).join("");
 
     document.getElementById("eval-stats-panel").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:6px;">
         <span style="font-size:11px; font-weight:900; color:#fbbf24;">📈 PERFORMA POLTAR & ALIEN</span>
         <span style="font-size:10px; color:#94a3b8; font-weight:700;">${total} Evaluasi</span>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:7px;">${filterPills}</div>
       <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; text-align:center; font-size:10px; margin-bottom:5px;">
         <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(251,191,36,0.45);"><div style="color:#94a3b8;">Poltar 4D</div><b style="color:#fbbf24;">${p8_4dHits}/${total} (${pct(p8_4dHits)}%)</b></div>
         <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(56,189,248,0.45);"><div style="color:#94a3b8;">Poltar 3D</div><b style="color:#38bdf8;">${p8_3dHits}/${total} (${pct(p8_3dHits)}%)</b></div>
@@ -6772,7 +7007,12 @@
     const badge = (label, ok, detail) => `<span style="display:inline-block; padding:2px 6px; border-radius:5px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.9)" : "rgba(51,65,85,0.75)"}; color:${ok ? "#34d399" : "#94a3b8"};">${ok ? "✓" : "✕"} ${label}: ${detail}</span>`;
     const slotCell = (label, ok, digit) => `<div style="text-align:center; padding:3px 4px; border-radius:6px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.85)" : "rgba(51,65,85,0.65)"}; color:${ok ? "#34d399" : "#94a3b8"}; border:1px solid ${ok ? "rgba(52,211,153,0.35)" : "rgba(148,163,184,0.12)"};">${ok ? "✓" : "✕"} ${label} <b>${digit}</b></div>`;
 
-    document.getElementById("eval-log-list").innerHTML = total ? logs.map(ev => {
+    const shownLogs = logs.slice(0, __evalLogLimit);
+    const remainCount = Math.max(0, total - shownLogs.length);
+    const loadMoreBtn = remainCount > 0
+      ? `<button onclick="loadMoreEvalLogs()" style="width:100%; margin-top:4px; padding:10px; border-radius:10px; border:1px solid rgba(56,189,248,0.4); background:rgba(15,23,42,0.9); color:#7dd3fc; font-size:11.5px; font-weight:800; cursor:pointer;">Muat 40 lagi (sisa ${remainCount} evaluasi)</button>`
+      : "";
+    document.getElementById("eval-log-list").innerHTML = total ? (shownLogs.map(ev => {
       const topBadge = ev.poltar8_4dHit ? "👑 4D HIT" : (ev.poltar8_3dHit ? "🔥 3D HIT" : (ev.poltar8_2dHit ? "🪙 2D HIT" : "🎻 MISS"));
       const pd = ev.poltarDigitCount || 8;
       return `
@@ -6808,7 +7048,7 @@
           ${ev.calibrationBadge ? `<span style="margin-left:auto; display:inline-block; padding:1px 7px; border-radius:999px; font-size:9.5px; font-weight:800; background:rgba(14,116,144,0.35); border:1px solid rgba(56,189,248,0.5); color:#7dd3fc; white-space:nowrap;">🔄 Kalibrasi 3J • ${ev.calibrationBadge}</span>` : ""}
         </div>
       </div>`;
-    }).join("") : `<div style="text-align:center; padding:14px; color:#94a3b8;">Belum ada catatan evaluasi.</div>`;
+    }).join("") + loadMoreBtn) : `<div style="text-align:center; padding:14px; color:#94a3b8;">Belum ada catatan evaluasi.</div>`;
   };
 
   function updateQuickClosingBar(w) {
